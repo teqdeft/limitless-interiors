@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Over ons — page-specific blocks
+   ========================================================================== */
+
+/* ---------- De mensen: three staggered portrait cards ---------- */
+.section--ppl { padding-block: 126px 160px; }
+.ppl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 64px; align-items: start; }
+.person:nth-child(2) { margin-top: 120px; }
+.person:nth-child(3) { margin-top: 240px; }
+.person__photo { position: relative; aspect-ratio: 419.8 / 524.8; border-radius: 4px; background: #c8b28d; overflow: hidden; }
+.person__photo--cut img { position: absolute; left: 3.5%; bottom: 0; width: 93%; height: auto; }
+.person__photo--ph { display: flex; align-items: center; justify-content: center; padding: 24px; background: #e8dbbf; border-radius: 0; text-align: center; font-size: 14px; line-height: 1.65; color: var(--c-mocha); }
+.person__num { margin-top: 31px; font: 600 15px/24.75px var(--f-display); letter-spacing: .02em; color: var(--c-cognac-deep); }
+.person__name { margin-top: 8.7px; font: 500 32px/1.2 var(--f-display); letter-spacing: -.01em; }
+.person__text { margin-top: 14px; max-width: 420px; font-size: 16px; line-height: 1.65; color: var(--c-mocha); }
+
+/* ---------- Het verhaal: photo with quote + tabbed story ---------- */
+.story { position: relative; overflow: hidden; display: grid; grid-template-columns: 50% 50%; background: var(--c-warm); color: var(--c-cream); }
+.story__photo { position: relative; display: flex; align-items: center; justify-content: center; padding: 48px; }
+.story__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.story__photo::after { content: ""; position: absolute; inset: 0; background: rgba(26, 18, 10, .66); }
+.story__quote { position: relative; z-index: 1; max-width: 400px; margin: 0; text-align: center; font: 500 33.12px/1.2 var(--f-display); letter-spacing: -.02em; }
+.story__body { position: relative; padding: 90px 90px 90px 90px; }
+.story__glows { position: absolute; inset: 0; pointer-events: none; }
+.story__body > :not(.story__glows) { position: relative; z-index: 1; }
+.story__tabs { display: inline-flex; gap: 4px; margin-top: 46px; padding: 4px; border-radius: 12px; background: rgba(26, 18, 10, .35); }
+.story__tabs [role="tab"] { height: 44px; padding: 0 22px; border-radius: 8px; font-size: 15px; font-weight: 600; line-height: 18px; color: var(--c-cream); transition: background-color .25s, color .25s; }
+.story__tabs [role="tab"]:not([aria-selected="true"]):hover { color: var(--c-cognac); }
+.story__tabs [role="tab"][aria-selected="true"] { background: var(--c-cognac); color: var(--c-espresso); }
+.story__panels { display: grid; max-width: 540px; margin-top: 40px; }
+.story__panel { grid-area: 1 / 1; }
+.js .story__panel:not(.is-active) { visibility: hidden; }
+.story__panel > p { margin-top: 20px; font-size: 17px; line-height: 1.65; }
+.story__panel .h2 + p { margin-top: 20px; }
+.story__sign { margin-top: 36px; padding-top: 25px; border-top: 1px solid rgba(229, 181, 104, .35); }
+.story__name { font: 500 24px/1.2 var(--f-display); color: var(--c-cognac); }
+.story__sign p:not(.story__name) { margin-top: 2px; font-size: 14px; line-height: 1.65; color: var(--c-sand); }
+
+/* ---------- Meer dan een mooi ontwerp: numbered rows + photo ---------- */
+.stand { display: grid; grid-template-columns: 50% 50%; background: var(--c-bark); color: var(--c-cream); }
+.stand__body { padding: 115px 86.4px 96px var(--gutter); }
+.stand__list { margin-top: 56px; }
+.stand__list li { display: grid; grid-template-columns: 126px minmax(0, 1fr); padding: 28.5px 0 28px; border-top: 1px solid var(--c-umber); }
+.stand__num { font: 500 64px/1 var(--f-display); letter-spacing: -.03em; color: var(--c-cognac); }
+.stand__list h3 { font: 500 28px/1.2 var(--f-display); letter-spacing: -.01em; }
+.stand__list p { margin-top: 8px; font-size: 17px; line-height: 1.65; color: var(--c-sand); }
+.stand__photo { position: relative; }
+.stand__photo::before { content: ""; display: block; padding-top: 133.333%; }
+.stand__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Reviews on a light background ---------- */
+.section--rv-light { background: #efe1c0; border-block: 1px solid rgba(140, 117, 80, .5); padding-block: 122px 129px; }
+.section--rv-light .reviews__intro { padding-top: 4px; }
+.section--rv-light .reviews { position: relative; z-index: 1; }
+.section--rv-light .review { background: #fcf6e7; border-color: transparent; color: var(--c-espresso); --cc: #8c7550; }
+.section--rv-light .review figcaption { color: var(--c-mocha); }
+.section--rv-light .segments span { background: rgba(140, 117, 80, .4); }
+.section--rv-light .segments span.is-active { background: var(--c-cognac-deep); }
+.section--rv-light .reviews__btns button { color: var(--c-espresso); }
+.section--rv-light .reviews__btns button:hover:not(:disabled) { color: var(--c-cognac-deep); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  .section--ppl { padding-block: var(--section-y) 160px; }
+  .person__num { margin-top: 31px; }
+  .person__name { margin-top: 8.5px; font-size: 32px; }
+  .person__text { margin-top: 13px; }
+
+  .story__body { padding: 64px; }
+  .story__quote { max-width: 340px; font-size: 28px; }
+  .story__panels { margin-top: 39px; }
+  .story__panel .h2 { font-size: 32px; }
+
+  .stand__body { padding: 80px 40px 80px var(--gutter); }
+  .stand .h2 { max-width: 10em; }
+  .stand__photo::before { padding-top: 150%; }
+  .stand__list { margin-top: 55px; }
+  .stand__list li { grid-template-columns: 87.7px minmax(0, 1fr); padding: 29px 0 28px; }
+  .stand__num { font-size: 46px; }
+  .stand__list h3 { font-size: 22.5px; }
+  .stand__list p { margin-top: 7.6px; }
+
+  .section--rv-light { padding-block: 97px 104px; }
+  .section--rv-light .reviews__intro { padding-top: 0; }
+  .section--rv-light .reviews__track { margin-top: 28px; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .sp-hero__lead { max-width: 610px; }
+  .person__text { font-size: 15px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .section--ppl { padding-block: var(--section-y); }
+  .ppl {
+    display: flex; gap: 14px; margin-top: 64px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .ppl::-webkit-scrollbar { display: none; }
+  .person { flex: 0 0 287px; scroll-snap-align: start; }
+  .person:nth-child(n) { margin-top: 0; }
+  .js .person[data-reveal] { opacity: 1; transform: none; }
+  .person__num { margin-top: 27px; }
+  .person__name { margin-top: 8.3px; font-size: 24px; }
+  .person__text { margin-top: 12px; }
+  .section--ppl .carousel-ctrl { margin-top: 32px; }
+  .section--ppl .carousel-ctrl button { width: 48px; height: 48px; }
+
+  .story { grid-template-columns: 1fr; }
+  .story__photo { height: 360px; padding: 24px; }
+  .story__quote { max-width: 320px; font-size: 26px; }
+  .story__body { padding: 48px var(--gutter) 56px; }
+  .story__tabs { margin-top: 40px; }
+  .story__panels { margin-top: 27px; }
+  .story__panel > p { font-size: 16px; }
+
+  .stand { grid-template-columns: 1fr; }
+  .stand__body { padding: 72px var(--gutter) 72px; }
+  .stand__photo::before { padding-top: 75%; }
+  .stand__list li { grid-template-columns: 88px minmax(0, 1fr); padding: 28.5px 0 28px; }
+  .stand__num { font-size: 44px; }
+  .stand__list h3 { font-size: 28px; }
+  .stand__list p { font-size: 16px; }
+
+  .section--rv-light { padding-block: 73px 72px; }
+}

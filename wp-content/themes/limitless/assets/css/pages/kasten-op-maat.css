@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Kasten op maat — page styles (Figma "Kasten op maat" 468:1930 · 466:1872 · 461:1665)
+   Uses the shared sub-page blocks from css/style.css (incl. .band-photo and .pblok).
+   Page-only: .pcards--4, .vs, .kprijs/.factors.
+   ========================================================================== */
+
+/* ---------- Photo cards, four up, portrait photos with corner marks ---------- */
+.pcards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.pcard__photo { --cc: #c4af86; --co: -6px; }
+.pcards--4 .pcard img { aspect-ratio: 4 / 5; }
+.pcards--4 .pcard .h3 { margin-top: 29.4px; }
+@media (max-width: 767px) {
+  .pcards--4 { gap: 14px; margin-top: 35px; }
+  .pcards--4 .pcard { flex-basis: 287px; }
+  .pcards--4 .pcard img { aspect-ratio: 4 / 5; }
+  .pcards--4 .pcard .h3 { margin-top: 23.3px; }
+  .pcards--4 + .carousel-ctrl { margin-top: 32px; }
+}
+
+/* ---------- "Waar het verschil zit": intro with a big figure, numbered list right ---------- */
+.vs { display: grid; grid-template-columns: minmax(0, 1fr) 46.84%; column-gap: 48px; align-items: start; }
+.vs__lead { max-width: 545px; margin-top: 23px; font-size: 18px; line-height: 1.65; color: var(--c-sand); }
+.vs__fig { display: flex; align-items: baseline; gap: 17px; margin-top: 107px; font-family: var(--f-display); font-weight: 500; }
+.vs__num { font-size: 240px; line-height: 220px; letter-spacing: -.05em; color: var(--c-cream); }
+.vs__unit { font-size: 96px; line-height: 96px; letter-spacing: -.02em; color: var(--c-cognac); }
+.vs__cap { margin-top: 21px; font-size: 15px; line-height: 1.65; color: var(--c-sand); }
+.vs__list { margin-top: 62.2px; border-top: 1px solid var(--c-umber); }
+.vs__list > li { display: grid; grid-template-columns: 80px minmax(0, 1fr); padding: 30px 0; border-bottom: 1px solid var(--c-umber); }
+.vs__list p { margin-top: 8.6px; color: var(--c-sand); }
+@media (min-width: 1200px) { .section--vs { min-height: 1100px; } }
+@media (max-width: 1199px) {
+  .vs__lead { max-width: 410px; }
+  .vs__list p { margin-top: 7.7px; font-size: 15px; }
+}
+@media (max-width: 767px) {
+  .vs { grid-template-columns: minmax(0, 1fr); }
+  .vs__lead { max-width: none; }
+  .vs__fig { gap: 2.3px; margin-top: 1px; }
+  .vs__num { font-size: 40px; line-height: 46px; }
+  .vs__unit { font-size: 16px; line-height: 16px; }
+  .vs__cap { margin-top: 17px; }
+  .vs__list { margin-top: 41px; }
+  .vs__list p { margin-top: 8.4px; font-size: 16px; }
+}
+
+/* ---------- Price: intro left, the four price factors right ---------- */
+.kprijs { display: grid; grid-template-columns: minmax(0, 1fr) 50.67%; column-gap: 48px; align-items: start; }
+.kprijs__text > p:last-child { max-width: 470px; margin-top: 32px; color: var(--c-mocha); }
+.factors { margin-top: 51.2px; border-top: 1px solid rgba(140, 117, 80, .6); }
+.factors > li {
+  display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center;
+  padding: 27.4px 0 27px; border-bottom: 1px solid rgba(140, 117, 80, .6);
+}
+.factors .num-tag { color: var(--c-cognac-deep); }
+.factors__title { font: 500 26px/28.6px var(--f-display); color: var(--c-espresso); }
+.factors p { font-size: 15px; line-height: 1.65; text-align: right; color: var(--c-mocha); }
+@media (min-width: 1200px) { .section--kprijs { min-height: 694px; } }
+@media (max-width: 1199px) {
+  .kprijs { grid-template-columns: minmax(0, 1fr) 49.94%; }
+  .kprijs__text > p:last-child { max-width: 395px; font-size: 15px; }
+}
+@media (max-width: 767px) {
+  .kprijs { grid-template-columns: minmax(0, 1fr); }
+  .kprijs__text > p:last-child { max-width: none; margin-top: 18px; font-size: 16px; }
+  .factors { margin-top: 80px; }
+  .factors > li { grid-template-columns: 64px minmax(0, 1fr) auto; padding: 22.2px 0 25px; }
+}
+

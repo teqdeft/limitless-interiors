@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Badkamers (Figma 468:3792 · 466:3735 · 462:877)
+   Page-only blocks. .band-photo and .ph live in css/style.css.
+   ========================================================================== */
+
+/* ---------- Photo placeholders ("Foto volgt: …") ---------- */
+@media (min-width: 1200px) { .sp-hero__lead { max-width: 530px; } }
+
+/* ---------- Wat we leveren: numbered 3-column list with rules ---------- */
+.wlist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; margin-top: 80px; }
+.wlist > li { padding: 28px 0 40px; border-top: 1px solid var(--c-cognac-deep); }
+.wlist__num { display: block; font: 600 15px/24.75px var(--f-display); letter-spacing: .02em; color: var(--c-cognac-deep); }
+.wlist .h3 { margin-top: 51px; }
+.wlist p { max-width: 410px; margin-top: 12px; color: var(--c-mocha); }
+
+/* ---------- Zo gaat het (shared steps, page spacing) ---------- */
+.sec-steps { padding-top: 118px; padding-bottom: 227px; }
+
+/* ---------- Prijs: intro line + two ruled columns ---------- */
+.sec-bprijs { padding-bottom: 221px; }
+.bprijs__sub { max-width: 900px; margin-top: 48px; font: 500 28px/48px var(--f-display); color: var(--c-espresso); }
+.bprijs__cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 67.6px; margin-top: 64px; }
+.bprijs__cols p { padding: 29px 35px 0 0; border-top: 1px solid rgba(140, 117, 80, .6); color: var(--c-mocha); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+
+  .wlist .h3 { margin-top: 51px; }
+  .wlist p { margin-top: 11px; font-size: 15px; line-height: 1.65; }
+
+  .sec-bprijs { padding-bottom: var(--section-y); }
+  .bprijs__sub { font-size: 24px; }
+  .bprijs__cols { column-gap: 49px; }
+  .bprijs__cols p { font-size: 15px; line-height: 1.65; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .wlist {
+    display: flex; gap: 14px; margin-top: 35px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .wlist::-webkit-scrollbar { display: none; }
+  .wlist > li {
+    flex: 0 0 287px; padding: 24px 21px; scroll-snap-align: start;
+    border: 1px solid #c9b48d; border-radius: 4px; background: rgba(255, 255, 255, .35);
+  }
+  .js .wlist > li[data-reveal] { opacity: 1; transform: none; }
+  .wlist .h3 { margin-top: 18px; }
+  .wlist p { margin-top: 12px; font-size: 16px; line-height: 26.4px; }
+  .wlist + .carousel-ctrl { margin-top: 32px; }
+  .wlist + .carousel-ctrl button { width: 48px; height: 48px; border-width: 1.5px; }
+
+  .band-photo--ph { height: auto; aspect-ratio: 1024 / 573.4; }
+
+  .sec-steps { padding-block: var(--section-y); }
+
+  .bprijs__sub { margin-top: 31px; font-size: 24px; line-height: 30px; }
+  .bprijs__cols { grid-template-columns: 1fr; row-gap: 24px; margin-top: 32px; }
+  .bprijs__cols p { padding: 28px 42px 0 0; font-size: 16px; }
+}

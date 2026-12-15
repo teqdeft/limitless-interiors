@@ -1,0 +1,12 @@
+/*
+Theme Name: Limitless Interiors
+Author: Studio Ubique
+Description: Custom theme for Limitless Interiors, built from the Figma design (1440/1024/390 layouts). The pages are generated from the static HTML site. Run "Weergave → Limitless instellen" once to create the pages, projects, menu and front page.
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 8.0
+Text Domain: limitless
+*/
+
+/* The site styles live in assets/css (style.css, pages/*.css, wp.css). */

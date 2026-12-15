@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Complete interieurs — page styles (Figma "Complete interieurs" 468:2399 · 466:2350 · 461:2109)
+   Uses the shared sub-page blocks and the Home tour from css/style.css.
+   .band-photo and .pblok live in css/style.css; .afst and .cprijs are page-only.
+   ========================================================================== */
+
+/* ---------- Hero: eyebrow between the crumbs and the h1 ---------- */
+.sp-hero .crumbs + .eyebrow { margin-top: 81px; }
+.sp-hero .eyebrow + .h1 { margin-top: 22.2px; }
+@media (max-width: 1199px) {
+  .sp-hero .crumbs + .eyebrow { margin-top: 72px; }
+  .sp-hero .eyebrow + .h1 { margin-top: 21.7px; }
+  .sp-hero__text .h1 { max-width: 680px; }
+  .sp-hero__lead { max-width: 590px; }
+}
+@media (max-width: 767px) {
+  .sp-hero .crumbs + .eyebrow { margin-top: 40px; }
+  .sp-hero .eyebrow + .h1 { margin-top: 17.8px; }
+}
+
+/* ---------- "Wat we op elkaar afstemmen": six numbered items, 3 x 2 ---------- */
+.afst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 57.7px; margin-top: 64.2px; }
+.afst__item { position: relative; padding: 27.1px 0 40px; border-top: 1px solid #c9b48d; }
+.afst__item::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
+  background: var(--c-cognac-deep); transform-origin: left; transform: scaleX(0);
+  transition: transform 1.1s var(--ease) .15s;
+}
+.afst__item.is-in::before, .no-js .afst__item::before { transform: scaleX(1); }
+.afst .num-tag { color: var(--c-cognac-deep); }
+.afst .h3 { margin-top: 18.25px; }
+.afst p { margin-top: 12.6px; color: var(--c-mocha); }
+@media (max-width: 1199px) {
+  .afst { column-gap: 24px; row-gap: 21px; }
+  .afst p { margin-top: 11.8px; font-size: 15px; }
+}
+@media (max-width: 767px) {
+  .afst {
+    display: flex; gap: 14px; margin-top: 35px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .afst::-webkit-scrollbar { display: none; }
+  .afst__item {
+    flex: 0 0 287px; scroll-snap-align: start; padding: 23.1px 20px 29.2px;
+    background: rgba(255, 255, 255, .35); border: 1px solid #c9b48d; border-radius: 4px;
+  }
+  .afst__item::before { display: none; }
+  .js .afst__item[data-reveal] { opacity: 1; transform: none; }
+  .afst .h3 { margin-top: 18.35px; }
+  .afst p { margin-top: 12.4px; font-size: 16px; }
+  .afst + .carousel-ctrl { display: flex; margin-top: 32px; }
+  .afst + .carousel-ctrl button { width: 48px; height: 48px; border-width: 1.5px; }
+}
+
+/* ---------- Price: heading left, answer right ---------- */
+.cprijs { display: grid; grid-template-columns: minmax(0, 1fr) 46.84%; column-gap: 48px; align-items: start; }
+.cprijs__aside { margin-top: 44.6px; }
+.cprijs__sub { font: 500 27.84px/36.19px var(--f-display); letter-spacing: -.01em; color: var(--c-espresso); }
+.cprijs__aside p:not(.cprijs__sub) { max-width: 558px; margin-top: 24.6px; color: var(--c-mocha); }
+@media (min-width: 1200px) { .section--cprijs { min-height: 531.5px; } }
+@media (max-width: 1199px) {
+  .cprijs__sub { font-size: 23.92px; line-height: 31.1px; }
+  .cprijs__aside p:not(.cprijs__sub) { margin-top: 23.7px; font-size: 15px; }
+}
+@media (max-width: 767px) {
+  .cprijs { grid-template-columns: minmax(0, 1fr); }
+  .cprijs__aside { margin-top: 38.7px; }
+  .cprijs__sub { font-size: 20px; line-height: 26px; }
+  .cprijs__aside p:not(.cprijs__sub) { margin-top: 18.3px; font-size: 16px; }
+}
+
+/* ---------- Steps: Figma keeps less room under the five steps at desktop width ---------- */
+@media (min-width: 1200px) { .section--cisteps { padding-bottom: 80px; } }

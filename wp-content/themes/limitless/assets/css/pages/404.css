@@ -1,0 +1,96 @@
+/* ==========================================================================
+   404 — page styles (on top of css/style.css)
+   ========================================================================== */
+
+.e404 {
+  position: relative; overflow: hidden;
+  padding: 200.9px 0 150.9px;
+  background: var(--c-bark);
+}
+
+/* 4 · card · 4. --f is the size of the big "4"; it shrinks with the viewport so the row always fits. */
+.e404__stage {
+  --f: min(673.92px, calc((100vw - 633px) / 1.2));
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "l card r";
+  column-gap: 24px; align-items: center;
+}
+.e404__ghost {
+  position: absolute; left: 50%; top: 50%; max-width: none; width: auto;
+  height: calc(var(--f) * 1.0268);
+  transform: translate(-50%, calc(-50% - 29px)); pointer-events: none;
+}
+.e404__four {
+  position: relative; white-space: nowrap;
+  font: 500 var(--f)/.8 var(--f-display); color: var(--c-cream);
+}
+.e404__four--l { grid-area: l; justify-self: end; }
+.e404__four--r { grid-area: r; justify-self: start; }
+.e404__arrow { position: absolute; max-width: none; }
+.e404__four--l .e404__arrow { left: .4328em; top: .0577em; width: .1465em; height: .1465em; }
+.e404__four--r .e404__arrow { left: .1334em; top: .6222em; width: .1763em; height: .1763em; }
+.e404__zero { display: none; }
+
+/* The card */
+.e404__card {
+  grid-area: card; position: relative; width: 465.1px;
+  padding: 42px 30px 30px; border-radius: 8px;
+  background: var(--c-cream); color: var(--c-espresso); text-align: center;
+}
+.e404__mark { display: block; width: 32px; height: 57px; margin-inline: auto; }
+.e404__code { margin-top: 18px; font-size: 15px; font-weight: 600; line-height: 24.75px; color: var(--c-cognac-deep); }
+.e404__title { margin-top: 14.5px; font: 500 39px/43.7px var(--f-display); letter-spacing: -.02em; }
+.e404__accent { color: var(--c-cognac-deep); }
+.e404__text { margin-top: 14.5px; font-size: 15px; line-height: 24.75px; color: var(--c-mocha); }
+.e404__links { display: grid; gap: 12px; margin-top: 30.5px; text-align: left; }
+.e404-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 60px; padding: 0 15px 0 21px; border-radius: 8px;
+  background: #efe1c0; font: 500 17px/20.4px var(--f-display); color: var(--c-espresso);
+  transition: background-color .25s;
+}
+.e404-link--primary { background: var(--c-cognac); }
+.e404-link__arr {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px;
+  border: 1.5px solid var(--c-espresso); color: var(--c-espresso);
+  transition: transform .35s var(--ease);
+}
+.e404-link--primary .e404-link__arr { border: 0; background: var(--c-espresso); color: var(--c-cognac); }
+.e404-link:hover { background: #e6d3ab; }
+.e404-link--primary:hover { background: #eec685; }
+.e404-link:hover .e404-link__arr { transform: translate(2px, 2px); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  .e404 { padding: 155.8px 0 105.8px; }
+  .e404__stage { --f: calc((100vw - 458px) / 1.2); column-gap: 17px; }
+  .e404__card { width: 340px; padding: 30px 21.3px 24px; }
+  .e404__title { margin-top: 14.7px; font-size: 28px; line-height: 31.4px; }
+  .e404__text { margin-top: 11.2px; }
+  .e404__links { margin-top: 22px; }
+  .e404-link { height: 56px; padding: 0 14px 0 18px; }
+}
+
+/* ---------- Mobile: 4 [ ] 4 on top, card below ---------- */
+@media (max-width: 767px) {
+  .e404 { padding: 104px var(--gutter) 64px; }
+  .e404__stage {
+    --f: 200px;
+    grid-template-columns: 120px 86.4px 120px; grid-template-areas: "l zero r" "card card card";
+    justify-content: space-between; column-gap: 0; align-items: start;
+  }
+  .e404__ghost { top: -34px; height: 573px; transform: translateX(-50%); }
+  .e404__four { line-height: .85; }
+  .e404__four--l .e404__arrow { left: 80.5px; top: -26.5px; width: 36px; height: 36px; }
+  .e404__four--r .e404__arrow { left: -7px; top: 129px; width: 40px; height: 40px; }
+  .e404__zero { display: block; grid-area: zero; position: relative; height: 150px; margin-top: 10px; border-radius: 4px; background: var(--c-cream); }
+
+  .e404__card { width: auto; margin-top: 26px; padding: 37px 20px 26px; }
+  .e404__mark { display: none; }
+  .e404__code { margin-top: 0; }
+  .e404__title { margin-top: 12px; font-size: 32px; line-height: 37px; }
+  .e404__text { margin-top: 14.5px; font-size: 17px; line-height: 28px; }
+  .e404__links { gap: 10px; margin-top: 24px; }
+  .e404-link { height: 52px; padding: 0 6px 0 20px; font-size: 16px; line-height: 20px; }
+  .e404-link__arr { width: 40px; height: 40px; }
+}

@@ -1,0 +1,103 @@
+/* ==========================================================================
+   3D-ontwerp en lichtplan (Figma 468:4161 · 466:4110 · 462:1195)
+   Page-only blocks. .ph lives in css/style.css.
+   ========================================================================== */
+
+/* ---------- Photo placeholders ("Foto volgt: …") ---------- */
+
+/* ---------- Hero: the title needs a little more room than the shared 560px ---------- */
+@media (min-width: 1200px) { .sp-hero__text .h1 { max-width: 600px; } }
+
+/* ---------- Advies en ontwerp: three framed cards ---------- */
+.sec-adv { padding-bottom: 180px; }
+.adv__title { max-width: 1120px; }
+.adv-cards { gap: 56px; margin-top: 100px; }
+.adv-cards__photo { --cc: #c4af86; --co: -6px; }
+.adv-cards__photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.adv-cards .h3 { margin-top: 29px; }
+.adv-cards p { margin-top: 10px; }
+
+/* ---------- Eerst zien: intro + before/after slider ---------- */
+.sec-zien { padding-bottom: 180px; }
+.zien__head { display: grid; grid-template-columns: minmax(0, 1fr) 47.55%; column-gap: 48px; align-items: start; }
+.zien__head > p { margin-top: 58px; color: var(--c-sand); }
+.compare-frame { --co: -8px; margin-top: 79px; }
+.compare {
+  --pos: 50%;
+  position: relative; aspect-ratio: 1307.5 / 601.2; overflow: hidden;
+  border: 1px solid var(--c-umber); background: var(--c-bark);
+}
+.compare__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare__render { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare__render .ph { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+/* Keep the placeholder label inside the visible (render) part, clear of the knob */
+.compare__render .ph span { position: absolute; top: 50%; left: calc((var(--pos) - 24px) / 2); width: max-content; max-width: calc(var(--pos) - 56px); transform: translate(-50%, -50%); }
+.compare__handle {
+  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px;
+  background: var(--c-cognac); pointer-events: none;
+}
+.compare__knob {
+  position: absolute; top: 50%; left: 50%; display: grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 50%; transform: translate(-50%, -50%);
+  background: var(--c-cognac); color: var(--c-espresso); font-size: 17px; font-weight: 600; line-height: 1;
+  transition: box-shadow .2s;
+}
+.compare__range {
+  position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none;
+}
+.compare__range:focus-visible + .compare__handle .compare__knob { box-shadow: 0 0 0 3px var(--c-espresso), 0 0 0 5px var(--c-cream); }
+
+/* ---------- Lichtplan teaser (shared .teaser, no thumbs) ---------- */
+
+/* ---------- Prijs: title left, answer right ---------- */
+.sec-dprijs { padding-bottom: 256px; }
+.dprijs { display: grid; grid-template-columns: minmax(0, 1fr) 46.84%; column-gap: 48px; align-items: start; }
+.dprijs__sub { font: 500 25.42px/1.3 var(--f-display); letter-spacing: -.01em; color: var(--c-espresso); }
+.dprijs__body { padding-top: 4px; }
+.dprijs__body > p:not(.dprijs__sub) { max-width: 560px; margin-top: 25px; color: var(--c-mocha); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  .sec-adv { padding-top: 120px; }
+  .adv-cards { gap: 56px; }
+  .adv-cards p { margin-top: 9px; }
+
+  .zien__head { grid-template-columns: minmax(0, 1fr) 47.8%; }
+  .zien__head > p { margin-top: 57px; font-size: 15px; }
+
+  .teaser--lp { min-height: 717px; }
+  .teaser--lp .teaser__panel { width: 580px; padding: 48px; }
+  .teaser--lp .teaser__panel > p:not(.eyebrow) { font-size: 17px; }
+
+  .sec-dprijs { padding-bottom: var(--section-y); }
+  .dprijs .h2 { max-width: 410px; }
+  .dprijs__sub { font-size: 23.1px; }
+  .dprijs__body > p:not(.dprijs__sub) { margin-top: 22px; font-size: 15px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .sec-adv { padding-block: var(--section-y); }
+  /* Room for the corner marks inside the scroller */
+  .adv-cards { gap: 14px; margin-top: 29px; padding-block: 6px; }
+  .adv-cards + .carousel-ctrl { margin-top: 26px; }
+  .adv-cards .h3 { margin-top: 23px; }
+  .adv-cards p { margin-top: 10px; }
+
+  .sec-zien { padding-bottom: var(--section-y); }
+  .zien__head { grid-template-columns: 1fr; }
+  .zien__head > p { margin-top: 38px; font-size: 16px; }
+  .compare-frame { margin-top: 38px; }
+  .compare { aspect-ratio: 342 / 427.5; }
+
+  .teaser--lp { min-height: 0; }
+  .teaser--lp .teaser__panel { width: 100%; padding: 32px 24px; }
+  .teaser--lp .teaser__panel > p:not(.eyebrow) { font-size: 16px; }
+
+  .dprijs { grid-template-columns: 1fr; }
+  .dprijs .h2 { max-width: none; font-size: 31px; }
+  .dprijs__body { padding-top: 0; margin-top: 38px; }
+  .dprijs__sub { font-size: 20px; }
+  .dprijs__body > p:not(.dprijs__sub) { margin-top: 18px; font-size: 16px; }
+}

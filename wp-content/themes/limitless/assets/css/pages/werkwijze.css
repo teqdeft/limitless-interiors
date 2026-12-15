@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Werkwijze — page styles (on top of css/style.css)
+   ========================================================================== */
+
+/* ---------- Zes stappen: sticky index left, step cards right ---------- */
+/* overflow: clip keeps the glow inside without turning the section into a
+   scroll container, so the index can stay sticky. */
+.section--ww { padding-block: 160px; overflow: hidden; overflow: clip; }
+.ww { display: grid; grid-template-columns: 37.35% minmax(0, 1fr); column-gap: 5.1vw; align-items: start; }
+.ww__side { position: sticky; top: 120px; }
+.ww__index { margin-top: 40px; }
+.ww__index ol { border-top: 1px solid #c9b48d; }
+.ww__index li { border-bottom: 1px solid #c9b48d; }
+.ww__index a { display: flex; align-items: center; height: 51px; font-size: 17px; line-height: 28.05px; color: var(--c-mocha); transition: color .25s; }
+.ww__index a > span { transition: transform .35s var(--ease); }
+.ww__n { width: 48px; flex: none; font: 600 14px/23.1px var(--f-display); letter-spacing: .02em; color: var(--c-cognac-deep); }
+.ww__index a:hover { color: var(--c-espresso); }
+.ww__index a[aria-current] { color: var(--c-espresso); font-weight: 600; }
+.ww__index a[aria-current] > span { transform: translateX(8px); }
+
+.ww__cards { display: grid; gap: 24px; padding-left: 2.2vw; border-left: 1px solid rgba(140, 117, 80, .5); }
+.wwc { overflow: hidden; background: #fcf6e7; border-radius: 4px; scroll-margin-top: 120px; }
+.wwc > img { width: 100%; height: auto; aspect-ratio: 713.9 / 413.3; object-fit: cover; }
+.wwc__body { padding: 27.8px 28px 25px; }
+.wwc h3 {
+  padding-bottom: 18.2px; border-bottom: 1px solid rgba(140, 117, 80, .5);
+  font: 500 32px/1.2 var(--f-display); letter-spacing: -.01em; color: var(--c-espresso);
+}
+.wwc__row { display: grid; grid-template-columns: 1fr 1fr; margin-top: 21px; }
+.wwc__num { padding-top: 3px; border-right: 1px solid rgba(140, 117, 80, .5); font: 600 15px/24.75px var(--f-display); letter-spacing: .02em; color: var(--c-cognac-deep); }
+.wwc__text { padding-left: 25px; font-size: 16px; line-height: 26.4px; color: var(--c-mocha); }
+.wwc__pill {
+  display: inline-flex; align-items: center; height: 32px; margin-top: 16px; padding: 0 14px;
+  border-radius: 4px; background: var(--c-cognac); font-size: 14px; font-weight: 600; line-height: 23.1px; color: var(--c-espresso);
+}
+.wwc__pill--wij { background: var(--c-espresso); color: var(--c-cream); }
+.wwc__note { margin-top: 10px; }
+
+.section--ww .carousel-ctrl { margin-top: 28px; }
+.section--ww .carousel-ctrl button { width: 48px; height: 48px; }
+
+@media (max-width: 1199px) {
+  .wwc__body { padding: 23.6px 24px 24px; }
+  .wwc h3 { font-size: 24px; }
+  .wwc__row { grid-template-columns: 48px 1fr; }
+}
+@media (max-width: 767px) {
+  .section--ww { padding-block: var(--section-y); }
+  .ww { display: block; }
+  .ww__side { position: static; }
+  .ww__index { display: none; }
+  .ww__cards {
+    display: flex; gap: 14px; margin-top: 64px; padding-left: 0; border-left: 0;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .ww__cards::-webkit-scrollbar { display: none; }
+  .wwc { flex: 0 0 300px; scroll-snap-align: start; }
+  .js .wwc[data-reveal] { opacity: 1; transform: none; }
+  .wwc > img { aspect-ratio: 300 / 173.7; }
+  .wwc__body { padding: 23.5px 24px 25px; }
+  .wwc h3 { padding-bottom: 0; border-bottom: 0; font-size: 20px; }
+  .wwc__row { display: block; margin-top: 19.6px; }
+  .wwc__num { display: block; padding-top: 0; border-right: 0; }
+  .wwc__text { margin-top: 16.6px; padding-left: 0; }
+  .wwc__note { margin-top: 9px; font-size: 15px; line-height: 25px; }
+  .section--ww .carousel-ctrl { display: flex; }
+}
+
+/* ---------- Scoped tweaks to shared blocks ---------- */
+/* Tablet lead runs a little wider in this design */
+@media (min-width: 768px) and (max-width: 1199px) { .sp-hero__lead { max-width: 610px; } }

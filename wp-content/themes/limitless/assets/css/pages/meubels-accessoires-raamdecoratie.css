@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Meubels, accessoires en raamdecoratie (Figma 468:3386 · 466:3333 · 462:483)
+   Page-only blocks. .anchors, .band-photo and .brands--sm live in css/style.css.
+   ========================================================================== */
+
+/* ---------- Sections ---------- */
+.sec-raam { padding-top: 100px; padding-bottom: 180px; }
+.sec-meub, .sec-acc { padding-block: 180px; }
+
+/* Raamdecoratie: framed photo + text with a numbered two-column list */
+.raam-split { column-gap: 8.84%; }
+.raam-split .split__photo { --cc: #c4af86; --co: -6px; }
+.raam-split .split__body > p { max-width: 640px; margin-top: 24px; color: var(--c-mocha); }
+.numgrid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px;
+  margin-top: 40px; border-top: 1px solid #c9b48d; counter-reset: num;
+}
+.numgrid li {
+  display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: start;
+  padding: 18px 0 19px; border-bottom: 1px solid #c9b48d; counter-increment: num;
+  font-size: 16px; line-height: 26.4px; color: var(--c-espresso);
+}
+.numgrid li::before {
+  content: counter(num, decimal-leading-zero);
+  font: 600 15px/24.75px var(--f-display); letter-spacing: .02em; color: var(--c-cognac-deep);
+}
+
+/* Meubels: text + m² figures left, framed photo right (top aligned with the heading) */
+.meub { display: grid; grid-template-columns: minmax(0, 1fr) 37.5%; column-gap: 8%; align-items: start; }
+.meub__text > p:not(.sqm) { max-width: 600px; margin-top: 28px; color: var(--c-sand); }
+.meub__photo { --cc: #75603e; --co: -6px; margin-top: 41.5px; }
+.meub__photo img { width: 100%; height: auto; aspect-ratio: 490.3 / 563.6; object-fit: cover; }
+.sqm { display: flex; align-items: baseline; flex-wrap: wrap; margin-top: 64px; font-family: var(--f-display); font-weight: 500; }
+.sqm__num { font-size: 72px; line-height: 72px; letter-spacing: -.04em; color: var(--c-cream); }
+.sqm__unit { margin-left: 2px; font-size: 25.92px; line-height: 1; color: var(--c-cognac); }
+.sqm__en { margin: 0 17px; font-size: 32px; line-height: 38.4px; color: var(--c-sand); }
+
+/* Accessoires: text + plus-list left, photo collage right */
+.acc { display: grid; grid-template-columns: minmax(0, 1fr) 53.66%; align-items: start; }
+.acc__lead { max-width: 520px; margin-top: 28px; color: var(--c-mocha); }
+.acc__label { margin-top: 31px; font-size: 15px; font-weight: 600; line-height: 24px; color: var(--c-warm); }
+.pluslist { margin-top: 12px; border-top: 1px solid var(--c-sand); }
+.pluslist li {
+  position: relative; padding: 15px 0 14px 28px; border-bottom: 1px solid var(--c-sand);
+  font-size: 17px; line-height: 26px; color: var(--c-espresso);
+}
+.pluslist li::before {
+  content: ""; position: absolute; left: 4px; top: 19px; width: 12px; height: 12px;
+  background:
+    linear-gradient(var(--c-cognac-deep), var(--c-cognac-deep)) center / 12px 1px no-repeat,
+    linear-gradient(var(--c-cognac-deep), var(--c-cognac-deep)) center / 1px 12px no-repeat;
+}
+.acc__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.acc__photo { --cc: #c4af86; --co: -6px; }
+.acc__photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.acc__photo--main { grid-column: 1 / -1; }
+.acc__photo--main img { aspect-ratio: 701.7 / 657.5; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+
+  .raam-split { --split-photo: 38.35%; column-gap: 6.78%; }
+  .raam-split .split__body > p { font-size: 15px; line-height: 1.65; }
+  .numgrid li { grid-template-columns: 42px minmax(0, 1fr); padding: 18px 0; font-size: 15px; line-height: 24.75px; }
+
+  .meub { grid-template-columns: minmax(0, 1fr) 37.92%; column-gap: 8.5%; }
+  .meub__text > p:not(.sqm) { font-size: 15px; line-height: 1.65; }
+  .sqm { margin-top: 65px; }
+  .sqm__num { font-size: 46px; line-height: 46px; }
+  .sqm__unit { font-size: 16.6px; }
+
+  .acc { grid-template-columns: minmax(0, 1fr) 44.07%; column-gap: 6.78%; }
+  .acc__lead { font-size: 15px; line-height: 1.65; }
+  .pluslist li { font-size: 15px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+
+  .sec-raam, .sec-meub, .sec-acc { padding-block: var(--section-y); }
+
+  .raam-split { row-gap: 40px; }
+  .sec-raam .h2 { font-size: 28px; line-height: 1.14; }
+  .raam-split .split__body > p { margin-top: 24px; font-size: 16px; }
+  .br-md { display: none; }
+  .numgrid { grid-template-columns: minmax(0, 1fr); }
+  .numgrid li { grid-template-columns: 54px minmax(0, 1fr); padding: 18px 0 17px; font-size: 16px; line-height: 26.4px; }
+
+  .meub { grid-template-columns: minmax(0, 1fr); }
+  .meub__text > p:not(.sqm) { margin-top: 23px; font-size: 16px; }
+  .sqm { margin-top: 48px; }
+  .sqm__num { font-size: 36.5px; line-height: 36px; }
+  .sqm__unit { font-size: 13px; }
+  .meub__photo { margin-top: 44px; }
+
+  .acc { grid-template-columns: minmax(0, 1fr); }
+  .acc__lead { margin-top: 23px; font-size: 16px; }
+  .acc__label { margin-top: 31px; }
+  .pluslist li { font-size: 16px; }
+  .acc__photos { margin-top: 41px; column-gap: 12px; }
+  .acc__photo--main img { aspect-ratio: 342 / 320; }
+}

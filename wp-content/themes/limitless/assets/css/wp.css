@@ -1,0 +1,62 @@
+/* WordPress only: rules the HTML site does not need. */
+
+/* ---------- Admin bar: the fixed header starts below it ---------- */
+.admin-bar .site-header { margin-top: 32px; }
+@media screen and (max-width: 782px) { .admin-bar .site-header { margin-top: 46px; } }
+
+/* ---------- Photos chosen in the place of a "Foto volgt" box ---------- */
+.lim-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sp-hero__photo .lim-photo { position: absolute; inset: 0; border-radius: 4px; }
+.split__photo .lim-photo { aspect-ratio: var(--split-ratio, 4 / 3); }
+@media (max-width: 767px) { .split__photo .lim-photo { aspect-ratio: var(--split-ratio-m, 4 / 3); } }
+.lim-ph { height: 100%; }
+
+/* Cut-out picture of a service in the Diensten menu */
+.lim-cut { display: none; max-width: 100%; max-height: 262px; object-fit: contain; }
+.dd__cut.has-image > span { display: none; }
+.dd__cut.has-image .lim-cut { display: block; }
+
+/* A project card that links to its page: the whole card is the link */
+.lim-cover::after { content: ""; position: absolute; inset: 0; }
+
+/* ---------- Forms: Contact Form 7 puts extra elements around the fields of the design ---------- */
+.lim-form .wpcf7-form-control-wrap { position: relative; display: block; }
+.lim-form .daypart .wpcf7-form-control-wrap,
+.lim-form .daypart .wpcf7-form-control,
+.lim-form .daypart .wpcf7-list-item { all: unset; display: contents; }
+.lim-form .wpcf7-not-valid { border-color: #f0a08c; }
+.lim-form .wpcf7-not-valid-tip, .lim-form .daypart .wpcf7-not-valid-tip {
+  all: unset; display: block; grid-column: 1 / -1; margin-top: 6px;
+  font-size: 13px; font-weight: 500; line-height: 20px; color: #f0a08c;
+}
+.lim-form .wpcf7-response-output { margin: 16px 0 0; font-size: 14px; line-height: 22px; color: var(--c-cream); }
+.lim-form .wpcf7-response-output:empty, .lim-form.init .wpcf7-response-output, .lim-form.resetting .wpcf7-response-output { display: none; }
+.lim-form.submitting [type="submit"] { opacity: .6; pointer-events: none; }
+.lim-form .wpcf7-spinner { display: none; }
+.wpcf7 .hidden-fields-container { display: none; }
+.wpcf7 .screen-reader-response {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0;
+}
+.lim-noform { margin-top: 24px; }
+
+/* ---------- Text pages (privacy statement, cookie policy) ---------- */
+.lim-head { padding: calc(var(--header-top) + var(--header-h) + 88px) 0 72px; background: var(--c-espresso); color: var(--c-cream); }
+.lim-head .h1 { max-width: 900px; margin-top: 24px; }
+.lim-text > * { max-width: 760px; }
+.lim-text > * + * { margin-top: 20px; }
+.lim-text h2 { margin-top: 48px; font: 500 32px/1.25 var(--f-display); }
+.lim-text h3 { margin-top: 32px; font: 500 24px/1.3 var(--f-display); }
+.lim-text > h2:first-child { margin-top: 0; }
+.lim-text ul, .lim-text ol { padding-left: 22px; }
+.lim-text ul { list-style: disc; }
+.lim-text ol { list-style: decimal; }
+.lim-text li + li { margin-top: 8px; }
+.lim-text a { color: var(--c-cognac-deep); text-decoration: underline; text-underline-offset: 3px; }
+.lim-text img { max-width: 100%; height: auto; }
+.lim-text table { width: 100%; border-collapse: collapse; }
+.lim-text th, .lim-text td { padding: 10px 12px; border: 1px solid rgba(0, 0, 0, .15); text-align: left; vertical-align: top; }
+@media (max-width: 767px) {
+  .lim-head { padding: calc(var(--header-top) + var(--header-h) + 80px) 0 48px; }
+  .lim-text h2 { font-size: 26px; }
+  .lim-text h3 { font-size: 21px; }
+}

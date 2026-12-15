@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="482.4" height="524" viewBox="0 0 482.4 524" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="a2" opacity="0.85" filter="url(#filter0_f_0_14)">
+<ellipse cx="241.2" cy="262" rx="151.2" ry="172" fill="#603E1E"/>
+</g>
+<defs>
+<filter id="filter0_f_0_14" x="0" y="0" width="482.4" height="524" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="45" result="effect1_foregroundBlur_0_14"/>
+</filter>
+</defs>
+</svg>

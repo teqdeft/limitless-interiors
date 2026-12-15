@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Ontdek het interieur — page styles (on top of css/style.css)
+   ========================================================================== */
+
+/* ---------- Hero: centred intro, version switch, room with hotspots ---------- */
+.od-hero {
+  position: relative; overflow: hidden;
+  padding: 93px var(--gutter) 86px;
+  background: var(--c-bark);
+}
+.od-hero__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.od-hero .crumbs ol { justify-content: center; }
+.od-hero__lead { max-width: 600px; margin-top: 24px; font-size: 18px; line-height: 1.6; color: var(--c-sand); }
+
+/* Uitvoering 1 / 2 (segmented switch) */
+.od-switch {
+  display: inline-grid; grid-auto-flow: column; margin-top: 36px; padding: 6px;
+  background: var(--c-espresso); border-radius: 8px;
+}
+.od-switch button {
+  height: 44px; padding: 0 21px; border-radius: 6px;
+  font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--c-cream);
+  transition: background-color .2s, color .2s;
+}
+.od-switch button:hover { color: var(--c-cognac); }
+.od-switch button[aria-pressed="true"] { background: var(--c-cognac); color: var(--c-espresso); }
+
+/* The room */
+.od-stage { position: relative; z-index: 1; margin-top: 56px; aspect-ratio: 1307.5 / 734.7; background: var(--c-espresso); }
+.od-stage__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .3s var(--ease); }
+.od-stage__img.is-swapping { opacity: .4; }
+.od-anchor { position: absolute; left: 0; top: 0; width: 1px; height: 1px; scroll-margin-top: 104px; }
+.od-tag {
+  position: absolute; z-index: 1; left: 24px; top: 24px; padding: 7px 12px;
+  background: var(--c-espresso); border-radius: 4px; font-size: 13px; line-height: 1.65; color: var(--c-cream);
+}
+.od-pins { position: absolute; inset: 0; }
+
+/* Each spot is a zero-size anchor at the pin centre */
+.od-spot { position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 0; height: 0; }
+.od-spot.is-open { z-index: 4; }
+.od-pin {
+  position: absolute; left: -20px; top: -20px; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--c-espresso); color: var(--c-cream);
+  font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: .3px;
+  box-shadow: 0 2px 10px rgba(26, 18, 10, .25);
+  transition: background-color .25s, color .25s, transform .25s var(--ease);
+}
+.od-pin::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 1.5px solid rgba(229, 181, 104, .75); opacity: 0; transform: scale(.8);
+  transition: opacity .3s, transform .3s var(--ease); pointer-events: none;
+}
+.od-pin:hover, .od-pin[aria-expanded="true"], .od-spot.is-hint .od-pin { background: var(--c-cognac); color: var(--c-espresso); }
+.od-pin:hover::after, .od-pin[aria-expanded="true"]::after, .od-spot.is-hint .od-pin::after { opacity: 1; transform: none; }
+.od-pin:focus-visible { outline-color: var(--c-cream); outline-offset: 8px; }
+
+/* Popover: right of the pin, top at the pin centre (JS flips / nudges it to stay inside) */
+.od-pop {
+  --gap: 32px;
+  position: absolute; left: calc(20px + var(--gap)); top: var(--dy, 0px); width: 380px;
+  padding: 26px 24px 32px; border-radius: 4px;
+  background: var(--c-espresso); color: var(--c-cream);
+  box-shadow: 0 18px 50px rgba(26, 18, 10, .35);
+  animation: od-pop-in .25s var(--ease);
+}
+.od-pop[hidden] { display: none; }
+.od-pop.is-left { left: auto; right: calc(20px + var(--gap)); }
+@keyframes od-pop-in { from { opacity: 0; transform: translateY(6px); } }
+.od-pop__close {
+  position: absolute; right: 12px; top: 12px; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 6px;
+  font-size: 20px; line-height: 1; color: var(--c-sand); transition: color .2s, background-color .2s;
+}
+.od-pop__close:hover { color: var(--c-cream); background: rgba(247, 235, 205, .08); }
+.od-pop__num { font: 600 15px/24.75px var(--f-display); letter-spacing: .3px; color: var(--c-cognac); }
+.od-pop__title { margin-top: 7px; font: 500 24px/28.8px var(--f-display); letter-spacing: -.01em; }
+.od-pop__text { margin-top: 8px; padding-bottom: 18px; border-bottom: 1px solid var(--c-umber); font-size: 15px; line-height: 24.75px; color: var(--c-sand); }
+.od-pop .od-prices { padding-top: 16px; }
+.od-pop .od-prices dd { font-size: 22px; line-height: 26.4px; }
+.od-pop .od-link { margin-top: 22px; color: var(--c-cognac); }
+.od-pop .od-link:hover { color: var(--c-cream); }
+
+/* Product / Montage price pair (popover and cards) */
+.od-prices { display: grid; grid-template-columns: 52.5% 1fr; }
+.od-prices dt { font-size: 13px; line-height: 21.45px; color: var(--c-sand); }
+.od-prices dd { margin: 1px 0 0; font: 500 20px/24px var(--f-display); }
+.od-link {
+  display: inline-block; font-size: 15px; font-weight: 600; line-height: 24.75px;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+  transition: color .2s;
+}
+
+/* ---------- Alle punten in deze ruimte ---------- */
+.od-points { padding-top: calc(var(--section-y) + 6px); }
+.od-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
+.od-card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 32px 28px 42px; background: #fcf6e7; border-radius: 4px; /* 28 (Figma 32) keeps each description on one line next to a scrollbar */
+  box-shadow: inset 0 0 0 1px rgba(134, 86, 26, .14); /* stroke inside, as in Figma */
+}
+.od-card__num {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid var(--c-espresso); font-size: 14px; font-weight: 600; line-height: 1; color: var(--c-espresso);
+  transition: background-color .25s, border-color .25s;
+}
+.od-card.is-on .od-card__num { background: var(--c-cognac); border-color: var(--c-cognac); }
+.od-card .h3 { margin-top: 19px; color: var(--c-espresso); }
+.od-card__text { margin-top: 8px; color: var(--c-mocha); }
+.od-card .od-prices { align-self: stretch; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e3d3b1; }
+.od-card .od-prices dt { color: var(--c-mocha); }
+.od-card .od-prices dd { color: var(--c-espresso); }
+.od-card .od-link { margin-top: 22px; color: var(--c-cognac-deep); }
+.od-card .od-link:hover { color: var(--c-espresso); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  .od-hero { padding: 100px var(--gutter) 80px; }
+  .od-pop { --gap: 18px; }
+  .od-points { padding-top: var(--section-y); }
+  .od-cards { gap: 20px; }
+  .od-card { padding: 32px 32px 33px; }
+  .od-card__text { font-size: 15px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .od-hero { padding: 90px 0 72px; }
+  .od-hero__text { align-items: stretch; padding-inline: 48px; text-align: left; }
+  .od-hero .crumbs ol { justify-content: flex-start; }
+  .od-hero__lead { font-size: 18px; }
+  .od-switch { grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
+  .od-switch button { padding: 0 12px; }
+  .od-stage { margin-top: 32px; aspect-ratio: 390 / 487.5; }
+  .od-anchor { scroll-margin-top: 86px; }
+
+  /* Pins sit on the stage; the popover becomes a sheet at the bottom of the photo */
+  .od-spot { position: static; }
+  .od-pin { left: calc(var(--x) - 16px); top: calc(var(--y) - 16px); z-index: 2; width: 32px; height: 32px; }
+  .od-pop, .od-pop.is-left { left: 12px; right: 12px; top: auto; bottom: 12px; z-index: 4; width: auto; padding: 19px 18px 26px; }
+  .od-pop__text { padding-bottom: 13px; }
+  .od-pop .od-prices { padding-top: 12px; }
+  .od-pop .od-link { margin-top: 21px; }
+
+  .od-cards {
+    display: flex; gap: 14px; margin-top: 59px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .od-cards::-webkit-scrollbar { display: none; }
+  .od-card { flex: 0 0 287px; padding: 24px 24px 40px; scroll-snap-align: start; }
+  .od-card__text { font-size: 16px; line-height: 26.4px; }
+  .od-cards + .carousel-ctrl { display: flex; margin-top: 32px; }
+}

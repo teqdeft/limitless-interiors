@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Diensten — page styles (Figma "Diensten" 468:922 · 466:882 · 461:866)
+   .band-photo lives in css/style.css. .hero-center, .nudge and .duo are
+   generic and can move there too if another page needs them.
+   ========================================================================== */
+
+/* ---------- Centred hero: text over glows, full-width photo below ---------- */
+.hero-center { position: relative; overflow: hidden; background: var(--c-espresso); }
+.hero-center__text {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 93px var(--gutter) 72px;
+}
+.hero-center__text .crumbs { align-self: stretch; }
+.hero-center__text .h1 { max-width: 21em; }
+.hero-center__lead { max-width: 1040px; margin-top: 27px; font-size: 17px; line-height: 1.6; }
+.hero-center__text > .btn { margin-top: 36px; }
+.hero-center__photo { position: relative; aspect-ratio: 1440 / 880; max-height: 880px; }
+.hero-center__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 1199px) {
+  .hero-center__text { padding-top: 99px; }
+  .hero-center__text .crumbs ol { justify-content: center; }
+  .hero-center__lead { max-width: 640px; margin-top: 28px; }
+  .hero-center__photo { aspect-ratio: 1024 / 635; }
+}
+@media (max-width: 767px) {
+  .hero-center { display: flex; flex-direction: column; }
+  .hero-center__photo { order: -1; aspect-ratio: auto; height: 280px; }
+  .hero-center__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--c-espresso) 0%, rgba(26, 18, 10, 0) 40%); }
+  .hero-center__text { align-items: flex-start; text-align: left; margin-top: -40px; padding: 0 var(--gutter) 96px; }
+  .hero-center__text .crumbs ol { justify-content: flex-start; }
+  .hero-center__lead { margin-top: 28px; }
+}
+
+/* ---------- Service index: numbered rows (desktop/tablet), cards (mobile) ---------- */
+.section--services { padding-block: 260px 46px; }
+.services { margin-top: 60px; border-top: 1px solid #8c7550; }
+.service {
+  position: relative; display: grid; grid-template-columns: 76px calc(50% - 74px) minmax(0, 1fr) 153.5px;
+  align-items: start; padding: 28.5px 0; border-bottom: 1px solid #8c7550;
+}
+.service__num { padding-top: 14.6px; font: 600 15px/1.65 var(--f-display); letter-spacing: .02em; color: var(--c-cognac-deep); }
+.service__title { padding-top: 4.3px; font: 500 30.24px/1.2 var(--f-display); letter-spacing: -.01em; transition: color .25s; }
+.service__body { padding-top: 1.5px; }
+.service__body p { max-width: 402px; color: var(--c-mocha); }
+.service__body .text-link { display: inline-block; margin-top: 9px; font-size: 15px; }
+.service__body .text-link::after { content: ""; position: absolute; z-index: 4; inset: 0; }
+.service__photo { --cc: #c4af86; --co: -6px; width: 147.2px; height: 103px; }
+.service__photo::before { opacity: 0; transition: opacity .3s; }
+.service__photo img, .service__ph { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; opacity: .85; transition: opacity .3s; }
+.service__ph { display: grid; place-items: center; background: #e8dbbf; font-size: 12px; line-height: 1.65; color: var(--c-mocha); }
+.service:hover .service__photo::before, .service:focus-within .service__photo::before { opacity: 1; }
+.service:hover .service__photo img, .service:focus-within .service__photo img { opacity: 1; }
+.service:hover .service__title, .service:focus-within .service__title { color: var(--c-cognac-deep); }
+
+/* ---------- Nudge: wide warm card with photo, short text and one button ---------- */
+.nudge {
+  --cc: #c4af86; --co: -10px; position: relative; display: grid; grid-template-columns: 176px minmax(0, 1fr) auto;
+  align-items: center; column-gap: 40px; min-height: 220px; margin-top: 65px; padding: 0 56px;
+  background: var(--c-warm); border-radius: 4px; color: var(--c-cream);
+}
+.nudge .accent { color: var(--c-cognac); }
+.nudge :focus-visible { outline-color: var(--c-cognac); }
+.nudge > .glows { overflow: visible; }
+.nudge > :not(.glows) { position: relative; }
+.nudge__photo { width: 100%; height: 220px; object-fit: cover; object-position: center top; }
+.nudge__text p { max-width: 590px; margin-top: 12px; }
+
+@media (max-width: 1199px) {
+  .section--services { padding-block: 119.5px 46px; }
+  .service { grid-template-columns: 75.8px calc(50% - 69.6px) minmax(0, 1fr) 108.1px; padding: 23.6px 0; }
+  .service__num { padding-top: 16px; }
+  .service__title { padding-top: 5.5px; font-size: 24px; }
+  .service__body { padding-top: 2px; }
+  .service__body p { max-width: 326px; font-size: 15px; }
+  .service__photo { width: 103.6px; height: 72.5px; }
+  .nudge { grid-template-columns: 143.4px minmax(0, 1fr) auto; column-gap: 30.7px; padding: 0 30.7px 0 0; }
+  .nudge__text p { max-width: 440px; font-size: 15px; }
+}
+@media (max-width: 767px) {
+  .section--services { padding-block: 72px; }
+  .services {
+    display: flex; gap: 14px; margin-top: 40px; border-top: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .services::-webkit-scrollbar { display: none; }
+  .service {
+    flex: 0 0 287px; display: flex; flex-direction: column; padding: 0 0 24px; scroll-snap-align: start; overflow: hidden;
+    background: rgba(255, 255, 255, .35); border: 1px solid #c9b48d; border-radius: 4px;
+  }
+  .service__photo { order: -1; width: 100%; height: 178.1px; }
+  .service__photo img, .service__ph { border-radius: 0; opacity: 1; }
+  .service__num { padding: 19.1px 21px 0; }
+  .service__title { padding: 6.4px 21px 0; font-size: 24px; }
+  .service__body { padding: 8.2px 21px 0; }
+  .service__body p { max-width: none; font-size: 16px; }
+  .service__body .text-link { margin-top: 9.3px; }
+  .services + .carousel-ctrl { display: flex; margin-top: 28px; }
+  .nudge { display: block; margin-top: 80px; padding: 39px 40px 40px; }
+  .nudge__photo { display: none; }
+  .nudge .h2 { font-size: 24px; }
+  .nudge__text p { margin-top: 12.6px; font-size: 16px; }
+  .nudge .btn { margin-top: 48px; }
+}
+
+/* ---------- Duo: two framed photos with numbered text ("Los of compleet?") ---------- */
+.section--duo { padding-bottom: 214px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin-top: 59px; }
+.duo__photo { --cc: #75603e; --co: -6px; }
+.duo__photo img { width: 100%; height: auto; aspect-ratio: 629.8 / 412.3; object-fit: cover; }
+.duo__item .num-tag { margin-top: 39px; }
+.duo__title { margin-top: 8.6px; font: 500 28px/1.2 var(--f-display); letter-spacing: -.01em; }
+.duo__item > p { max-width: 540px; margin-top: 16px; color: var(--c-sand); }
+.duo__item > .duo__note { margin-top: 17px; font-size: 15px; font-weight: 600; color: var(--c-cognac); }
+.duo__link { display: inline-block; margin-top: 18px; font-size: 17px; }
+
+@media (max-width: 1199px) {
+  .section--duo { padding-bottom: 213px; }
+  .duo__item > p { max-width: none; margin-top: 15.4px; font-size: 15px; }
+  .duo__item > .duo__note { margin-top: 18px; }
+}
+@media (max-width: 767px) {
+  .section--duo { padding-bottom: 80px; }
+  .duo { grid-template-columns: 1fr; row-gap: 49px; margin-top: 63px; }
+  .duo__item .num-tag { margin-top: 35px; }
+  .duo__title { margin-top: 10.5px; font-size: 24px; }
+  .duo__item > p { margin-top: 14px; font-size: 16px; }
+  .duo__link { margin-top: 18.8px; font-size: 16px; }
+}

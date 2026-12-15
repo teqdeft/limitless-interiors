@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# This repository is the WordPress site (core, plugins, themes).
+# ---------------------------------------------------------------------------
+
+# Per-install configuration and runtime files (never commit: database password, keys)
+wp-config.php
+.htaccess
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/cache/
+wp-content/backup*/
+wp-content/debug.log
+/wp-content/*.log
+
+# Not in this (public) repository. ACF Pro is a paid plugin, so it is installed on each server by hand;
+# the others come from WordPress.org. The mu-plugins are for this computer only.
+/wp-content/plugins/advanced-custom-fields-pro/
+/wp-content/plugins/classic-editor/
+/wp-content/plugins/wordpress-seo/
+/wp-content/plugins/wp-migrate-db/
+/wp-content/mu-plugins/
+
+# Kept on this computer only (not part of the WordPress site).
+# The leading "/" matters: without it "dist/" would also hide WordPress's own
+# wp-includes/css/dist and wp-includes/js/dist (the admin and editor styles/scripts).
+/html-backup/
+/design-data/
+/dist/
+
+# Local tooling
+/.claude/
+/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
