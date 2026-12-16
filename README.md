@@ -12,7 +12,7 @@ photos and forms, so a fresh install needs no database import.
 
 | Path | What it is |
 | --- | --- |
-| `wp-admin/`, `wp-includes/`, `*.php` | WordPress core (7.1.5) with the Dutch translation |
+| `wp-admin/`, `wp-includes/`, `*.php` | WordPress core (7.2) with the Dutch translation |
 | `wp-content/plugins/contact-form-7/` | Contact Form 7, for the two forms |
 | `wp-content/themes/limitless/` | The custom theme (see below) |
 | `html-backup/` | The static HTML site, the source of the theme (local only) |
