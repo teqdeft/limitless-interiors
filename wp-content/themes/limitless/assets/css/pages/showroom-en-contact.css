@@ -56,7 +56,7 @@
 .galw.is-pinned .galw__pin { position: sticky; top: 0; }
 .galw__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; min-height: 89.7px; }
 .galw__count { margin-top: 7.7px; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--c-sand); font-variant-numeric: tabular-nums; }
-.galw__rail { margin-left: var(--gutter); border-top: 1px solid rgba(138, 113, 72, .5); }
+.galw__rail { margin-left: max(var(--gutter), (100% - var(--container)) / 2); border-top: 1px solid rgba(138, 113, 72, .5); }
 .galw__track {
   overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory;
   cursor: grab; outline-offset: -3px;

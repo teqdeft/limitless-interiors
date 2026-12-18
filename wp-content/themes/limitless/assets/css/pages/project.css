@@ -173,7 +173,7 @@
 
 /* ---------- Next project teaser ---------- */
 .nextp {
-  position: relative; isolation: isolate; min-height: 760px; padding: 303.5px var(--gutter) 64px;
+  position: relative; isolation: isolate; min-height: 760px; padding: 303.5px max(var(--gutter), (100% - var(--container)) / 2) 64px;
   background: var(--c-bark); color: var(--c-cream);
 }
 .nextp__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }

@@ -68,7 +68,7 @@ defined( 'ABSPATH' ) || exit;
       <ul class="band__track" data-marquee><?php limitless_band( limitless_site_rows( 'band' ) ); ?></ul>
     </div>
     <div class="band band--b">
-      <ul class="band__track" data-marquee><?php limitless_band( limitless_service_names() ); ?></ul>
+      <ul class="band__track" data-marquee><?php limitless_band_links( limitless_services() ); ?></ul>
     </div>
   </div>
 
@@ -285,7 +285,7 @@ defined( 'ABSPATH' ) || exit;
   <?php /* Klik door een interieur */ ?>
   <section class="section section--light is-light section--tour" aria-labelledby="tourTitle">
     <img class="glow glow--al" src="<?php echo esc_url( limitless_asset( 'icons/glow-light.svg' ) ); ?>" alt="" aria-hidden="true">
-    <div class="wrap tour-head">
+    <div class="wrap wrap--wide tour-head">
       <div class="section-head" data-reveal>
         <div>
           <p class="eyebrow"><?php limitless_text( 'home_klik_door_een_interieur_label' ); ?></p>
@@ -390,7 +390,7 @@ defined( 'ABSPATH' ) || exit;
 
   <?php /* Reviews */ ?>
   <section class="section section--bark section--reviews" aria-labelledby="revTitle">
-    <div class="wrap reviews" data-reviews>
+    <div class="wrap wrap--wide reviews" data-reviews>
       <div class="reviews__intro" data-reveal>
         <img src="<?php echo esc_url( limitless_asset( 'icons/google-lg.svg' ) ); ?>" alt="" width="30" height="30">
         <p class="eyebrow"><?php limitless_text( 'home_reviews_label' ); ?></p>

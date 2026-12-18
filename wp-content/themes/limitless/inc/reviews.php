@@ -46,13 +46,13 @@ function limitless_review_cards() {
 		$text  = trim( (string) get_post_meta( $post->ID, 'review_tekst', true ) );
 		$place = trim( (string) get_post_meta( $post->ID, 'review_plaats', true ) );
 		$stars = (int) get_post_meta( $post->ID, 'review_sterren', true );
-		$stars = $stars ? min( 5, $stars ) : 5;
+		$stars = $stars ? max( 1, min( 5, $stars ) ) : 5;
 		if ( '' === $text ) {
 			continue;
 		}
 		?>
 <figure class="review corners">
-          <p class="review__stars" aria-label="<?php echo esc_attr( "$stars van 5 sterren" ); ?>"><?php echo esc_html( str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars ) ); ?></p>
+          <p class="review__stars" role="img" aria-label="<?php echo esc_attr( "$stars van 5 sterren" ); ?>"><?php echo str_repeat( '<span>★</span>', $stars ) . str_repeat( '<span>☆</span>', 5 - $stars ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed markup ?></p>
           <blockquote><?php echo nl2br( esc_html( $text ) ); ?></blockquote>
           <figcaption><?php echo esc_html( $post->post_title . ( '' !== $place ? ', ' . $place : '' ) ); ?></figcaption>
         </figure>

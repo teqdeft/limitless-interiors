@@ -135,7 +135,7 @@ defined( 'ABSPATH' ) || exit;
 
   <?php /* Stijlen */ ?>
   <section class="section section--bark" aria-labelledby="stijlTitle">
-    <div class="wrap">
+    <div class="wrap wrap--wide">
       <div class="sp-head" data-reveal>
         <div>
           <p class="eyebrow"><?php limitless_text( 'keukens_stijlen_label' ); ?></p>

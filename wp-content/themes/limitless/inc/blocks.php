@@ -112,6 +112,13 @@ function limitless_band( $texts ) {
 	}
 }
 
+/** Items of a marquee band that link to a page; $links: rows with name and url, as limitless_services() gives them. */
+function limitless_band_links( $links ) {
+	foreach ( $links as $link ) {
+		printf( "<li class=\"band__item\"><a href=\"%s\">%s</a></li>\n", esc_url( $link['url'] ), esc_html( $link['name'] ) );
+	}
+}
+
 /** Questions and answers; the first one is open. */
 function limitless_faq( $name ) {
 	foreach ( limitless_rows( $name ) as $i => $row ) {

@@ -115,6 +115,7 @@
       const c = el.cloneNode(true);
       c.setAttribute('aria-hidden', 'true');
       c.dataset.clone = '';
+      $$('a', c).forEach((a) => { a.tabIndex = -1; });
       track.appendChild(c);
     });
     const build = () => {
@@ -171,6 +172,34 @@
     });
   });
 
+  /* ---------- Open a card of an accordion when the mouse moves over it ----------
+     Cards change width when one opens, so the card under a resting cursor changes
+     too. Only real mouse movement counts (not mouseenter), and a new card opens
+     once the previous one has finished growing, so the row never flips back and forth. */
+  const hoverOpen = (items, open, enabled = () => true, settle = 550) => {
+    let ready = 0;
+    let timer = 0;
+    let target = null;
+    items.forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || !enabled() || el.classList.contains('is-active') || target === el) return;
+        target = el;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (target !== el) return;
+          target = null;
+          open(el);
+          ready = performance.now() + settle;
+        }, Math.max(80, ready - performance.now()));
+      });
+      el.addEventListener('pointerleave', () => {
+        if (target !== el) return;
+        target = null;
+        clearTimeout(timer);
+      });
+    });
+  };
+
   /* ---------- Hero material accordion ---------- */
   $$('[data-accordion]').forEach((acc) => {
     const mats = $$('.mat', acc);
@@ -178,10 +207,8 @@
       x.classList.toggle('is-active', x === m);
       x.setAttribute('aria-pressed', String(x === m));
     });
-    mats.forEach((m) => {
-      m.addEventListener('click', () => activate(m));
-      m.addEventListener('mouseenter', () => activate(m));
-    });
+    mats.forEach((m) => m.addEventListener('click', () => activate(m)));
+    hoverOpen(mats, activate);
   });
 
   /* ---------- Tour: list rows and floor-plan pins highlight each other ---------- */
@@ -210,6 +237,8 @@
         $('.project__more a', c)?.focus({ preventScroll: true });
       });
     });
+    // Desktop: a card also opens when the mouse moves over it
+    hoverOpen(cards, activate, () => !isProjectScroller.matches, 650);
     const sync = () => activate(cards.find((c) => c.classList.contains('is-active')) || cards[0]);
     sync();
     isProjectScroller.addEventListener('change', sync);
@@ -272,6 +301,39 @@
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
+
+    // Drag with the mouse (touch and trackpads scroll natively); on release the
+    // row settles on the nearest card in the direction of the drag.
+    let drag = null;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || track.scrollWidth <= track.clientWidth) return;
+      drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved) {
+        if (Math.abs(dx) < 4) return;
+        drag.moved = true;
+        track.setPointerCapture(e.pointerId);
+        track.classList.add('is-dragging');
+      }
+      track.scrollLeft = drag.left - dx;
+    });
+    const endDrag = (e) => {
+      if (!drag) return;
+      const { moved, x } = drag;
+      drag = null;
+      if (!moved) return;
+      const dx = e.type === 'pointercancel' ? 0 : e.clientX - x;
+      const step = stepOf(track);
+      const at = track.scrollLeft / step;
+      const idx = dx < -24 ? Math.ceil(at) : dx > 24 ? Math.floor(at) : Math.round(at);
+      track.classList.remove('is-dragging');
+      track.scrollTo({ left: idx * step, behavior: scrollBehavior() });
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
   });
 
   /* ---------- "Bel me terug" dialog ---------- */

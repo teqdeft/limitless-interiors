@@ -158,7 +158,7 @@ defined( 'ABSPATH' ) || exit;
   <?php /* Reviews */ ?>
   <section class="section section--light is-light section--raster section--reviews section--rv-light" aria-labelledby="revTitle">
     <img class="glow glow--al" src="<?php echo esc_url( limitless_asset( 'icons/glow-light.svg' ) ); ?>" alt="" aria-hidden="true">
-    <div class="wrap reviews" data-reviews>
+    <div class="wrap wrap--wide reviews" data-reviews>
       <div class="reviews__intro" data-reveal>
         <img src="<?php echo esc_url( limitless_asset( 'icons/google-lg.svg' ) ); ?>" alt="" width="30" height="30">
         <p class="eyebrow"><?php limitless_text( 'over_reviews_label' ); ?></p>

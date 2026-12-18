@@ -38,7 +38,7 @@
 
 /* ---------- Meer dan een mooi ontwerp: numbered rows + photo ---------- */
 .stand { display: grid; grid-template-columns: 50% 50%; background: var(--c-bark); color: var(--c-cream); }
-.stand__body { padding: 115px 86.4px 96px var(--gutter); }
+.stand__body { padding: 115px 86.4px 96px max(var(--gutter), 100% - var(--container) / 2); }
 .stand__list { margin-top: 56px; }
 .stand__list li { display: grid; grid-template-columns: 126px minmax(0, 1fr); padding: 28.5px 0 28px; border-top: 1px solid var(--c-umber); }
 .stand__num { font: 500 64px/1 var(--f-display); letter-spacing: -.03em; color: var(--c-cognac); }

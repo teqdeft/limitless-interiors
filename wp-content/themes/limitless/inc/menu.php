@@ -53,10 +53,6 @@ function limitless_services() {
 	return $services;
 }
 
-function limitless_service_names() {
-	return array_column( limitless_services(), 'name' );
-}
-
 /** Prints links as list items. */
 function limitless_link_items( $rows ) {
 	foreach ( array_filter( array_map( 'limitless_link', $rows ) ) as $link ) {
