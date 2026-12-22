@@ -151,7 +151,7 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <?php /* Zo gaat het */ ?>
-  <section class="section section--warm" aria-labelledby="stepsTitle">
+  <section class="section section--warm" aria-labelledby="stepsTitle" style="--pb:-7">
     <div class="glows" aria-hidden="true">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/warm-w1.svg' ) ); ?>" alt="" style="left:-4.86%;top:-10.64%;width:41.72%;height:81.27%">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/warm-w2.svg' ) ); ?>" alt="" style="left:25.14%;top:-0.64%;width:47.72%;height:101.28%">

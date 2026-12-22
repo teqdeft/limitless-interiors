@@ -3,12 +3,16 @@
    Page-only blocks. .anchors, .band-photo and .brands--sm live in css/style.css.
    ========================================================================== */
 
+/* Hero: a wider heading at 1920 */
+@media (min-width: 1200px) { .sp-hero__text .h1 { max-width: calc(560px + 240 * var(--fl)); } }
+
 /* ---------- Sections ---------- */
 .sec-raam { padding-top: 100px; padding-bottom: 180px; }
 .sec-meub, .sec-acc { padding-block: 180px; }
 
 /* Raamdecoratie: framed photo + text with a numbered two-column list */
 .raam-split { column-gap: 8.84%; }
+@media (min-width: 1200px) { .sec-raam .h2 { font-size: calc(40px + 8 * var(--fl)); } }
 .raam-split .split__photo { --cc: #c4af86; --co: -6px; }
 .raam-split .split__body > p { max-width: 640px; margin-top: 24px; color: var(--c-mocha); }
 .numgrid {
@@ -31,9 +35,9 @@
 .meub__photo { --cc: #75603e; --co: -6px; margin-top: 41.5px; }
 .meub__photo img { width: 100%; height: auto; aspect-ratio: 490.3 / 563.6; object-fit: cover; }
 .sqm { display: flex; align-items: baseline; flex-wrap: wrap; margin-top: 64px; font-family: var(--f-display); font-weight: 500; }
-.sqm__num { font-size: 72px; line-height: 72px; letter-spacing: -.04em; color: var(--c-cream); }
-.sqm__unit { margin-left: 2px; font-size: 25.92px; line-height: 1; color: var(--c-cognac); }
-.sqm__en { margin: 0 17px; font-size: 32px; line-height: 38.4px; color: var(--c-sand); }
+.sqm__num { font-size: calc(72px + 24 * var(--fl)); line-height: calc(72px + 24 * var(--fl)); letter-spacing: -.04em; color: var(--c-cream); }
+.sqm__unit { margin-left: 2px; font-size: calc(25.92px + 8.64 * var(--fl)); line-height: 1; color: var(--c-cognac); }
+.sqm__en { margin: 0 calc(17px + 3 * var(--fl)); font-size: 32px; line-height: 38.4px; color: var(--c-sand); }
 
 /* Accessoires: text + plus-list left, photo collage right */
 .acc { display: grid; grid-template-columns: minmax(0, 1fr) 53.66%; align-items: start; }

@@ -3,15 +3,17 @@
    ========================================================================== */
 
 /* ---------- De mensen: three staggered portrait cards ---------- */
-.section--ppl { padding-block: 126px 160px; }
-.ppl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 64px; align-items: start; }
+.section--ppl { padding-block: calc(126px + 34 * var(--fl)) 160px; }
+/* This page sets its section headings on a 62px line at 1920 */
+.section--ppl .h2, .stand .h2 { line-height: calc(1.06em + 2.64 * var(--fl)); }
+.ppl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: calc(64px + 12 * var(--fl)); align-items: start; }
 .person:nth-child(2) { margin-top: 120px; }
 .person:nth-child(3) { margin-top: 240px; }
 .person__photo { position: relative; aspect-ratio: 419.8 / 524.8; border-radius: 4px; background: #c8b28d; overflow: hidden; }
 .person__photo--cut img { position: absolute; left: 3.5%; bottom: 0; width: 93%; height: auto; }
 .person__photo--ph { display: flex; align-items: center; justify-content: center; padding: 24px; background: #e8dbbf; border-radius: 0; text-align: center; font-size: 14px; line-height: 1.65; color: var(--c-mocha); }
 .person__num { margin-top: 31px; font: 600 15px/24.75px var(--f-display); letter-spacing: .02em; color: var(--c-cognac-deep); }
-.person__name { margin-top: 8.7px; font: 500 32px/1.2 var(--f-display); letter-spacing: -.01em; }
+.person__name { margin-top: 8.7px; font: 500 calc(32px + 8 * var(--fl))/calc(1.2em - 2 * var(--fl)) var(--f-display); letter-spacing: -.01em; }
 .person__text { margin-top: 14px; max-width: 420px; font-size: 16px; line-height: 1.65; color: var(--c-mocha); }
 
 /* ---------- Het verhaal: photo with quote + tabbed story ---------- */
@@ -19,15 +21,16 @@
 .story__photo { position: relative; display: flex; align-items: center; justify-content: center; padding: 48px; }
 .story__photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .story__photo::after { content: ""; position: absolute; inset: 0; background: rgba(26, 18, 10, .66); }
-.story__quote { position: relative; z-index: 1; max-width: 400px; margin: 0; text-align: center; font: 500 33.12px/1.2 var(--f-display); letter-spacing: -.02em; }
-.story__body { position: relative; padding: 90px 90px 90px 90px; }
+.story__quote { position: relative; z-index: 1; max-width: calc(400px + 140 * var(--fl)); margin: 0; text-align: center; font: 500 calc(33.12px + 10.88 * var(--fl))/1.2 var(--f-display); letter-spacing: -.02em; }
+.story__body { position: relative; padding: calc(90px + 30 * var(--fl)); }
 .story__glows { position: absolute; inset: 0; pointer-events: none; }
 .story__body > :not(.story__glows) { position: relative; z-index: 1; }
 .story__tabs { display: inline-flex; gap: 4px; margin-top: 46px; padding: 4px; border-radius: 12px; background: rgba(26, 18, 10, .35); }
 .story__tabs [role="tab"] { height: 44px; padding: 0 22px; border-radius: 8px; font-size: 15px; font-weight: 600; line-height: 18px; color: var(--c-cream); transition: background-color .25s, color .25s; }
 .story__tabs [role="tab"]:not([aria-selected="true"]):hover { color: var(--c-cognac); }
 .story__tabs [role="tab"][aria-selected="true"] { background: var(--c-cognac); color: var(--c-espresso); }
-.story__panels { display: grid; max-width: 540px; margin-top: 40px; }
+.story__panels { display: grid; max-width: calc(540px + 80 * var(--fl)); margin-top: 40px; }
+@media (min-width: 1200px) { .story__panel .h2 { font-size: calc(40px + 8 * var(--fl)); } }
 .story__panel { grid-area: 1 / 1; }
 .js .story__panel:not(.is-active) { visibility: hidden; }
 .story__panel > p { margin-top: 20px; font-size: 17px; line-height: 1.65; }
@@ -38,18 +41,20 @@
 
 /* ---------- Meer dan een mooi ontwerp: numbered rows + photo ---------- */
 .stand { display: grid; grid-template-columns: 50% 50%; background: var(--c-bark); color: var(--c-cream); }
-.stand__body { padding: 115px 86.4px 96px max(var(--gutter), 100% - var(--container) / 2); }
-.stand__list { margin-top: 56px; }
-.stand__list li { display: grid; grid-template-columns: 126px minmax(0, 1fr); padding: 28.5px 0 28px; border-top: 1px solid var(--c-umber); }
+.stand__body { padding: calc(115px + 45 * var(--fl)) 86.4px 96px max(var(--gutter), 100% - var(--container) / 2); }
+.stand__list { margin-top: calc(56px + 19 * var(--fl)); }
+.stand__list li { display: grid; grid-template-columns: calc(126px - 6 * var(--fl)) minmax(0, 1fr); padding: 28.5px 0 calc(28px + 15 * var(--fl)); border-top: 1px solid var(--c-umber); }
 .stand__num { font: 500 64px/1 var(--f-display); letter-spacing: -.03em; color: var(--c-cognac); }
 .stand__list h3 { font: 500 28px/1.2 var(--f-display); letter-spacing: -.01em; }
-.stand__list p { margin-top: 8px; font-size: 17px; line-height: 1.65; color: var(--c-sand); }
+.stand__list p { margin-top: 8px; font-size: calc(17px - 1 * var(--fl)); line-height: calc(1.65em - .4 * var(--fl)); color: var(--c-sand); }
+@media (min-width: 1200px) { .stand__list h3, .stand__list p { max-width: 440px; } }
 .stand__photo { position: relative; }
-.stand__photo::before { content: ""; display: block; padding-top: 133.333%; }
+/* 3:4 up to 1440, then it stays 960 high (square at 1920) */
+.stand__photo::before { content: ""; display: block; padding-top: min(133.333%, 960px); }
 .stand__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Reviews on a light background ---------- */
-.section--rv-light { background: #efe1c0; border-block: 1px solid rgba(140, 117, 80, .5); padding-block: 122px 129px; }
+.section--rv-light { background: #efe1c0; border-block: 1px solid rgba(140, 117, 80, .5); padding-block: calc(122px + 38 * var(--fl)) calc(129px + 42 * var(--fl)); }
 .section--rv-light .reviews__intro { padding-top: 4px; }
 .section--rv-light .reviews { position: relative; z-index: 1; }
 .section--rv-light .review { background: #fcf6e7; border-color: transparent; color: var(--c-espresso); --cc: #8c7550; }

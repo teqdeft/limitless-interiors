@@ -4,21 +4,21 @@
 
 .e404 {
   position: relative; overflow: hidden;
-  padding: 200.9px 0 150.9px;
+  padding: calc(200.9px - 60.9 * var(--fl)) 0 calc(150.9px - 10.9 * var(--fl));
   background: var(--c-bark);
 }
 
 /* 4 · card · 4. --f is the size of the big "4"; it shrinks with the viewport so the row always fits. */
 .e404__stage {
-  --f: min(673.92px, calc((100vw - 633px) / 1.2));
+  --f: min(calc(673.92px + 226.08 * var(--fl)), calc((100vw - 633px) / 1.2));
   position: relative; z-index: 1;
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "l card r";
-  column-gap: 24px; align-items: center;
+  column-gap: calc(24px + 8 * var(--fl)); align-items: center;
 }
 .e404__ghost {
   position: absolute; left: 50%; top: 50%; max-width: none; width: auto;
-  height: calc(var(--f) * 1.0268);
-  transform: translate(-50%, calc(-50% - 29px)); pointer-events: none;
+  height: calc(var(--f) * 1.0268 - 40 * var(--fl));
+  transform: translate(-50%, calc(-50% - 29px + 29 * var(--fl))); pointer-events: none;
 }
 .e404__four {
   position: relative; white-space: nowrap;
@@ -33,25 +33,25 @@
 
 /* The card */
 .e404__card {
-  grid-area: card; position: relative; width: 465.1px;
-  padding: 42px 30px 30px; border-radius: 8px;
+  grid-area: card; position: relative; width: calc(465.1px + 154.9 * var(--fl));
+  padding: calc(42px + 14 * var(--fl)) calc(30px + 10 * var(--fl)) calc(30px + 10 * var(--fl)); border-radius: 8px;
   background: var(--c-cream); color: var(--c-espresso); text-align: center;
 }
 .e404__mark { display: block; width: 32px; height: 57px; margin-inline: auto; }
-.e404__code { margin-top: 18px; font-size: 15px; font-weight: 600; line-height: 24.75px; color: var(--c-cognac-deep); }
-.e404__title { margin-top: 14.5px; font: 500 39px/43.7px var(--f-display); letter-spacing: -.02em; }
+.e404__code { margin-top: calc(18px - 7 * var(--fl)); font-size: 15px; font-weight: 600; line-height: 24.75px; color: var(--c-cognac-deep); }
+.e404__title { margin-top: calc(14.5px - 5.25 * var(--fl)); padding-inline: calc(16 * var(--fl)); font: 500 calc(39px + 13 * var(--fl))/calc(43.7px + 14.3 * var(--fl)) var(--f-display); letter-spacing: -.02em; }
 .e404__accent { color: var(--c-cognac-deep); }
-.e404__text { margin-top: 14.5px; font-size: 15px; line-height: 24.75px; color: var(--c-mocha); }
-.e404__links { display: grid; gap: 12px; margin-top: 30.5px; text-align: left; }
+.e404__text { margin-top: calc(14.5px + 5.5 * var(--fl)); padding-inline: calc(16 * var(--fl)); font-size: calc(15px + 2 * var(--fl)); line-height: calc(24.75px + 3.25 * var(--fl)); color: var(--c-mocha); }
+.e404__links { display: grid; gap: 12px; margin-top: calc(30.5px + 9.5 * var(--fl)); text-align: left; }
 .e404-link {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  height: 60px; padding: 0 15px 0 21px; border-radius: 8px;
-  background: #efe1c0; font: 500 17px/20.4px var(--f-display); color: var(--c-espresso);
+  height: calc(60px + 20 * var(--fl)); padding: 0 calc(15px + 13 * var(--fl)) 0 calc(21px + 7 * var(--fl)); border-radius: 8px;
+  background: #efe1c0; font: 500 calc(17px + 5 * var(--fl))/calc(20.4px + 9.6 * var(--fl)) var(--f-display); color: var(--c-espresso);
   transition: background-color .25s;
 }
 .e404-link--primary { background: var(--c-cognac); }
 .e404-link__arr {
-  display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px;
+  display: grid; place-items: center; width: calc(32px + 8 * var(--fl)); height: calc(32px + 8 * var(--fl)); flex: none; border-radius: 8px;
   border: 1.5px solid var(--c-espresso); color: var(--c-espresso);
   transition: transform .35s var(--ease);
 }
@@ -65,7 +65,8 @@
   .e404 { padding: 155.8px 0 105.8px; }
   .e404__stage { --f: calc((100vw - 458px) / 1.2); column-gap: 17px; }
   .e404__card { width: 340px; padding: 30px 21.3px 24px; }
-  .e404__title { margin-top: 14.7px; font-size: 28px; line-height: 31.4px; }
+  /* Between the phone (32) and desktop (39) sizes, so the heading shrinks steadily */
+  .e404__title { margin-top: 14.7px; font-size: 34px; line-height: 38.1px; }
   .e404__text { margin-top: 11.2px; }
   .e404__links { margin-top: 22px; }
   .e404-link { height: 56px; padding: 0 14px 0 18px; }

@@ -6,10 +6,10 @@
 /* ---------- Photo placeholders ("Foto volgt: …") ---------- */
 
 /* ---------- Hero: the title needs a little more room than the shared 560px ---------- */
-@media (min-width: 1200px) { .sp-hero__text .h1 { max-width: 600px; } }
+@media (min-width: 1200px) { .sp-hero__text .h1 { max-width: calc(600px + 200 * var(--fl)); } }
 
 /* ---------- Advies en ontwerp: three framed cards ---------- */
-.sec-adv { padding-bottom: 180px; }
+.sec-adv { --pt: 0; padding-bottom: 180px; }
 .adv__title { max-width: 1120px; }
 .adv-cards { gap: 56px; margin-top: 100px; }
 .adv-cards__photo { --cc: #c4af86; --co: -6px; }
@@ -20,8 +20,8 @@
 /* ---------- Eerst zien: intro + before/after slider ---------- */
 .sec-zien { padding-bottom: 180px; }
 .zien__head { display: grid; grid-template-columns: minmax(0, 1fr) 47.55%; column-gap: 48px; align-items: start; }
-.zien__head > p { margin-top: 58px; color: var(--c-sand); }
-.compare-frame { --co: -8px; margin-top: 79px; }
+.zien__head > p { margin-top: calc(58px - 12 * var(--fl)); color: var(--c-sand); }
+.compare-frame { --co: -8px; margin-top: calc(79px - 7 * var(--fl)); }
 .compare {
   --pos: 50%;
   position: relative; aspect-ratio: 1307.5 / 601.2; overflow: hidden;
@@ -51,9 +51,9 @@
 /* ---------- Lichtplan teaser (shared .teaser, no thumbs) ---------- */
 
 /* ---------- Prijs: title left, answer right ---------- */
-.sec-dprijs { padding-bottom: 256px; }
+.sec-dprijs { padding-bottom: calc(256px - 19 * var(--fl)); }
 .dprijs { display: grid; grid-template-columns: minmax(0, 1fr) 46.84%; column-gap: 48px; align-items: start; }
-.dprijs__sub { font: 500 25.42px/1.3 var(--f-display); letter-spacing: -.01em; color: var(--c-espresso); }
+.dprijs__sub { font: 500 calc(25.42px + 2.58 * var(--fl))/calc(1.3em - .4 * var(--fl)) var(--f-display); letter-spacing: -.01em; color: var(--c-espresso); }
 .dprijs__body { padding-top: 4px; }
 .dprijs__body > p:not(.dprijs__sub) { max-width: 560px; margin-top: 25px; color: var(--c-mocha); }
 

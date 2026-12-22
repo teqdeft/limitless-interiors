@@ -98,7 +98,7 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <?php /* De keuzes die het verschil maken */ ?>
-  <section class="section section--light is-light section--raster" aria-labelledby="keuzesTitle">
+  <section class="section section--light is-light section--raster" aria-labelledby="keuzesTitle" style="--pb:16">
     <img class="glow glow--al" src="<?php echo esc_url( limitless_asset( 'icons/glow-light.svg' ) ); ?>" alt="" aria-hidden="true">
     <div class="wrap">
       <div class="sp-head" data-reveal>
@@ -134,7 +134,7 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <?php /* Stijlen */ ?>
-  <section class="section section--bark" aria-labelledby="stijlTitle">
+  <section class="section section--bark" aria-labelledby="stijlTitle" style="--pb:26">
     <div class="wrap wrap--wide">
       <div class="sp-head" data-reveal>
         <div>
@@ -175,14 +175,14 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <?php /* Febal Casa */ ?>
-  <section class="section section--dark" aria-labelledby="febalTitle">
+  <section class="section section--dark section--compact" aria-labelledby="febalTitle">
     <div class="glows" aria-hidden="true">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/aurora-a1.svg' ) ); ?>" alt="" style="left:-6.25%;top:51.08%;width:52.5%;height:57.85%">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/aurora-a2.svg' ) ); ?>" alt="" style="left:31.75%;top:-8.92%;width:54.5%;height:57.85%">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/aurora-a3.svg' ) ); ?>" alt="" style="left:17.75%;top:11.07%;width:42.5%;height:63.85%">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/aurora-a4.svg' ) ); ?>" alt="" style="left:-6.25%;top:-8.92%;width:32.5%;height:45.85%">
     </div>
-    <div class="wrap split split--center" style="--split-photo:46.7%;--split-ratio:610.6/763.2;--split-ratio-m:342/267">
+    <div class="wrap split split--center" style="--split-photo:calc(46.7% - 12 * var(--fl));--split-ratio:610.6/763.2;--split-ratio-m:342/267">
       <div class="split__photo corners" data-reveal>
         <img loading="lazy" <?php limitless_image( 'keukens_febal_casa_foto' ); ?>>
       </div>
@@ -221,7 +221,7 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <?php /* Apparatuur */ ?>
-  <section class="section section--light is-light section--raster" aria-labelledby="appTitle">
+  <section class="section section--light is-light section--raster section--compact" aria-labelledby="appTitle">
     <img class="glow glow--al" src="<?php echo esc_url( limitless_asset( 'icons/glow-light.svg' ) ); ?>" alt="" aria-hidden="true">
     <div class="wrap">
       <div data-reveal>
@@ -265,7 +265,7 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <?php /* Zo gaat het */ ?>
-  <section class="section section--warm" aria-labelledby="stepsTitle">
+  <section class="section section--warm" aria-labelledby="stepsTitle" style="--pb:-9">
     <div class="glows" aria-hidden="true">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/warm-w1.svg' ) ); ?>" alt="" style="left:-4.86%;top:-10.05%;width:41.72%;height:80.11%">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/warm-w2.svg' ) ); ?>" alt="" style="left:25.14%;top:-0.06%;width:47.72%;height:100.11%">

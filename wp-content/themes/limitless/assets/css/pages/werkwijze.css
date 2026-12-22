@@ -6,19 +6,19 @@
 /* overflow: clip keeps the glow inside without turning the section into a
    scroll container, so the index can stay sticky. */
 .section--ww { padding-block: 160px; overflow: hidden; overflow: clip; }
-.ww { display: grid; grid-template-columns: 37.35% minmax(0, 1fr); column-gap: 5.1vw; align-items: start; }
+.ww { display: grid; grid-template-columns: 37.35% minmax(0, 1fr); column-gap: calc(5.1vw - 33.92 * var(--fl)); align-items: start; }
 .ww__side { position: sticky; top: 120px; }
-.ww__index { margin-top: 40px; }
+.ww__index { margin-top: calc(40px + 30 * var(--fl)); }
 .ww__index ol { border-top: 1px solid #c9b48d; }
 .ww__index li { border-bottom: 1px solid #c9b48d; }
-.ww__index a { display: flex; align-items: center; height: 51px; font-size: 17px; line-height: 28.05px; color: var(--c-mocha); transition: color .25s; }
+.ww__index a { display: flex; align-items: center; height: calc(51px + 6 * var(--fl)); font-size: 17px; line-height: 28.05px; color: var(--c-mocha); transition: color .25s; }
 .ww__index a > span { transition: transform .35s var(--ease); }
 .ww__n { width: 48px; flex: none; font: 600 14px/23.1px var(--f-display); letter-spacing: .02em; color: var(--c-cognac-deep); }
 .ww__index a:hover { color: var(--c-espresso); }
 .ww__index a[aria-current] { color: var(--c-espresso); font-weight: 600; }
 .ww__index a[aria-current] > span { transform: translateX(8px); }
 
-.ww__cards { display: grid; gap: 24px; padding-left: 2.2vw; border-left: 1px solid rgba(140, 117, 80, .5); }
+.ww__cards { display: grid; gap: 24px; padding-left: calc(2.2vw + 5.76 * var(--fl)); border-left: 1px solid rgba(140, 117, 80, .5); }
 .wwc { overflow: hidden; background: #fcf6e7; border-radius: 4px; scroll-margin-top: 120px; }
 .wwc > img { width: 100%; height: auto; aspect-ratio: 713.9 / 413.3; object-fit: cover; }
 .wwc__body { padding: 27.8px 28px 25px; }
@@ -68,5 +68,7 @@
 }
 
 /* ---------- Scoped tweaks to shared blocks ---------- */
+/* The FAQ on this page sits on the darker sand */
+.section:has(> .wrap.faq) { background-color: #efe1c0; }
 /* Tablet lead runs a little wider in this design */
 @media (min-width: 768px) and (max-width: 1199px) { .sp-hero__lead { max-width: 610px; } }

@@ -238,7 +238,7 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <?php /* Zo gaat het */ ?>
-  <section class="section section--warm" aria-labelledby="stepsTitle">
+  <section class="section section--warm" aria-labelledby="stepsTitle" style="--pb:69">
     <div class="glows" aria-hidden="true">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/warm-w1.svg' ) ); ?>" alt="" style="left:-4.86%;top:-10.05%;width:41.72%;height:80.11%">
       <img class="glow" src="<?php echo esc_url( limitless_asset( 'icons/warm-w2.svg' ) ); ?>" alt="" style="left:25.14%;top:-0.06%;width:47.72%;height:100.11%">
@@ -346,7 +346,7 @@ defined( 'ABSPATH' ) || exit;
   </section>
 
   <?php /* Projecten */ ?>
-  <section class="section section--dark" aria-labelledby="projTitle">
+  <section class="section section--dark" aria-labelledby="projTitle" style="--pb:-17">
     <div class="wrap projects-wrap">
       <div data-reveal>
         <p class="eyebrow"><?php limitless_text( 'home_projecten_label' ); ?></p>

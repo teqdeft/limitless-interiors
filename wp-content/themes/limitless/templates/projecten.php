@@ -25,6 +25,7 @@ defined( 'ABSPATH' ) || exit;
         <?php limitless_project_feature( 'projecten_uitgelicht' ); ?>
       </div>
     </div>
+    <span class="scroll-hint" aria-hidden="true">Scroll</span>
   </section>
 
   <?php /* Projectoverzicht */ ?>

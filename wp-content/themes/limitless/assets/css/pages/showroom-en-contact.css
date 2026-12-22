@@ -17,16 +17,18 @@
 .sr-hero__inner {
   position: relative; z-index: 1;
   display: grid; grid-template-columns: minmax(0, 1fr) 480px; grid-template-rows: auto 1fr;
-  column-gap: 48px; min-height: 900px;
-  padding: 93px var(--gutter) 88px;
+  column-gap: 48px; min-height: calc(900px + 139 * var(--fl));
+  padding: 93px var(--gutter) calc(88px - 37 * var(--fl));
 }
+/* At 1920 the hero fills a 1080 screen under the top bar, with a display-size heading */
+@media (min-width: 1200px) { .sr-hero .h1 { max-width: 1100px; font-size: calc(50px + 100 * var(--fl)); line-height: calc(55px + 85 * var(--fl)); letter-spacing: calc(-1.25px - 3.25 * var(--fl)); } }
 .sr-hero .crumbs { grid-column: 1 / -1; }
 .sr-hero__main { align-self: end; }
-.sr-hero__lead { max-width: 690px; margin-top: 23px; font-size: 19px; line-height: 1.6; }
+.sr-hero__lead { max-width: calc(690px - 90 * var(--fl)); margin-top: 23px; font-size: 19px; line-height: 1.6; }
 .sr-hero .rating { margin-top: 22px; }
 
 .visit {
-  align-self: end;
+  align-self: end; margin-bottom: calc(45 * var(--fl));
   padding: 32px 28px 28px;
   background: rgba(26, 18, 10, .62);
   border: 1px solid rgba(138, 113, 72, .55); border-radius: 4px;
@@ -41,8 +43,8 @@
 
 /* ---------- Wat je in de showroom ziet en bespreekt ---------- */
 .sw { padding-block: 160px; }
-.sw .h2 { max-width: 560px; }
-.sw-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34.6px; margin-top: 72px; }
+.sw .h2 { max-width: calc(560px + 340 * var(--fl)); line-height: calc(1.06em + 2.64 * var(--fl)); }
+.sw-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(34.6px + 5.4 * var(--fl)); margin-top: 72px; }
 .sw-card__photo { --co: -8px; }
 .sw-card__photo img { width: 100%; height: auto; aspect-ratio: 301 / 376.2; object-fit: cover; }
 .sw-card__num { margin-top: 23px; font: 600 15px/1.65 var(--f-display); color: var(--c-cognac-deep); }
@@ -85,7 +87,9 @@
 .afs__info > :not(.glows) { position: relative; z-index: 1; }
 .afs__form { padding: 100px 72px 72px; background: var(--c-espresso); }
 .afs__lead { margin-top: 23.6px; font-size: 18px; line-height: 1.65; }
+@media (min-width: 1200px) { .afs__info .h2 { max-width: calc(718px - 118 * var(--fl)); line-height: calc(42.4px + 19.6 * var(--fl)); } .afs__lead { max-width: calc(718px - 158 * var(--fl)); } }
 .afs__checks { grid-template-columns: 1fr; }
+@media (min-width: 1600px) { .afs__checks { grid-template-columns: repeat(2, max-content); } }
 .afs__label { font-size: 13px; font-weight: 600; line-height: 1.65; color: var(--c-cognac); }
 .afs__block { margin-top: 55.5px; }
 
@@ -159,7 +163,7 @@
 .afs__after { margin-top: 16px; font-size: 14px; line-height: 1.65; color: var(--c-sand); }
 
 /* ---------- Werkgebied: map + glass card ---------- */
-.wg { position: relative; overflow: hidden; padding: 96px var(--gutter); background: var(--c-bark); }
+.wg { position: relative; overflow: hidden; padding: calc(96px - 32 * var(--fl)) var(--gutter); background: var(--c-bark); }
 .wg__map { position: absolute; inset: 0; overflow: hidden; container-type: size; --px: .608; --py: .417; }
 /* The layer has the map's aspect ratio (3:1) and covers the area. It is shifted so that
    Rijswijk (61.46% / 42.8% of the image) sits at --px / --py of the area where possible. */
@@ -209,7 +213,7 @@
 .mk { padding-block: 140px; }
 .mk__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 64px; }
 .mk__grid li {
-  display: grid; place-items: center; height: 102.3px;
+  display: grid; place-items: center; height: calc(102.3px + 6.7 * var(--fl));
   background: #fcf6e7; border: 1px solid rgba(134, 86, 26, .22); border-radius: 8px;
 }
 .mk__grid img { width: 73px; height: auto; max-height: 42%; object-fit: contain; }

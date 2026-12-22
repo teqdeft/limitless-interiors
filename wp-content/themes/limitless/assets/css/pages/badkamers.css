@@ -4,23 +4,30 @@
    ========================================================================== */
 
 /* ---------- Photo placeholders ("Foto volgt: …") ---------- */
-@media (min-width: 1200px) { .sp-hero__lead { max-width: 530px; } }
+@media (min-width: 1200px) {
+  .sp-hero__lead { max-width: 530px; }
+  .crumbs + .h1 { margin-top: calc(81px - 18 * var(--fl)); } /* at 1920 the heading starts higher than on the other service pages */
+}
 
 /* ---------- Wat we leveren: numbered 3-column list with rules ---------- */
-.wlist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; margin-top: 80px; }
+.wlist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(44 * var(--fl)) 48px; margin-top: 80px; }
+/* At 1920 the heading wraps at 1100 and the section ends closer under the list */
+.sec-lever { --pb: 7; }
+.sec-lever .h2 { max-width: calc(1392px - 292 * var(--fl)); }
 .wlist > li { padding: 28px 0 40px; border-top: 1px solid var(--c-cognac-deep); }
 .wlist__num { display: block; font: 600 15px/24.75px var(--f-display); letter-spacing: .02em; color: var(--c-cognac-deep); }
 .wlist .h3 { margin-top: 51px; }
-.wlist p { max-width: 410px; margin-top: 12px; color: var(--c-mocha); }
+.wlist p { max-width: calc(410px + 22 * var(--fl)); margin-top: 12px; color: var(--c-mocha); }
 
 /* ---------- Zo gaat het (shared steps, page spacing) ---------- */
-.sec-steps { padding-top: 118px; padding-bottom: 227px; }
+.sec-steps { padding-top: calc(118px + 22 * var(--fl)); padding-bottom: calc(227px - 68 * var(--fl)); }
+@media (min-width: 768px) { .sec-steps .steps--5 { margin-top: calc(86px + 65 * var(--fl)); } }
 
 /* ---------- Prijs: intro line + two ruled columns ---------- */
-.sec-bprijs { padding-bottom: 221px; }
-.bprijs__sub { max-width: 900px; margin-top: 48px; font: 500 28px/48px var(--f-display); color: var(--c-espresso); }
-.bprijs__cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 67.6px; margin-top: 64px; }
-.bprijs__cols p { padding: 29px 35px 0 0; border-top: 1px solid rgba(140, 117, 80, .6); color: var(--c-mocha); }
+.sec-bprijs { padding-bottom: calc(221px - 13 * var(--fl)); }
+.bprijs__sub { max-width: calc(900px + 200 * var(--fl)); margin-top: 48px; font: 500 calc(28px + 12 * var(--fl))/48px var(--f-display); color: var(--c-espresso); }
+.bprijs__cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(67.6px + 4.4 * var(--fl)); margin-top: 64px; }
+.bprijs__cols p { padding: calc(29px - 1 * var(--fl)) calc(35px + 5 * var(--fl)) 0 0; border-top: 1px solid rgba(140, 117, 80, .6); color: var(--c-mocha); }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1199px) {

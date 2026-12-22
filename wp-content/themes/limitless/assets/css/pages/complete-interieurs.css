@@ -5,8 +5,8 @@
    ========================================================================== */
 
 /* ---------- Hero: eyebrow between the crumbs and the h1 ---------- */
-.sp-hero .crumbs + .eyebrow { margin-top: 81px; }
-.sp-hero .eyebrow + .h1 { margin-top: 22.2px; }
+.sp-hero .crumbs + .eyebrow { margin-top: calc(81px + 4 * var(--fl)); }
+.sp-hero .eyebrow + .h1 { margin-top: calc(22.2px - 2.2 * var(--fl)); }
 @media (max-width: 1199px) {
   .sp-hero .crumbs + .eyebrow { margin-top: 72px; }
   .sp-hero .eyebrow + .h1 { margin-top: 21.7px; }
@@ -19,7 +19,8 @@
 }
 
 /* ---------- "Wat we op elkaar afstemmen": six numbered items, 3 x 2 ---------- */
-.afst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 57.7px; margin-top: 64.2px; }
+.afst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(16 * var(--fl)) calc(57.7px - 9.7 * var(--fl)); margin-top: calc(64.2px - 5 * var(--fl)); }
+.section:has(> .wrap > .afst) { --pb: 20; }
 .afst__item { position: relative; padding: 27.1px 0 40px; border-top: 1px solid #c9b48d; }
 .afst__item::before {
   content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
@@ -28,7 +29,7 @@
 }
 .afst__item.is-in::before, .no-js .afst__item::before { transform: scaleX(1); }
 .afst .num-tag { color: var(--c-cognac-deep); }
-.afst .h3 { margin-top: 18.25px; }
+.afst .h3 { margin-top: calc(18.25px - 7 * var(--fl)); }
 .afst p { margin-top: 12.6px; color: var(--c-mocha); }
 @media (max-width: 1199px) {
   .afst { column-gap: 24px; row-gap: 21px; }
@@ -55,7 +56,7 @@
 /* ---------- Price: heading left, answer right ---------- */
 .cprijs { display: grid; grid-template-columns: minmax(0, 1fr) 46.84%; column-gap: 48px; align-items: start; }
 .cprijs__aside { margin-top: 44.6px; }
-.cprijs__sub { font: 500 27.84px/36.19px var(--f-display); letter-spacing: -.01em; color: var(--c-espresso); }
+.cprijs__sub { font: 500 calc(27.84px + 4.16 * var(--fl))/calc(36.19px + 3.81 * var(--fl)) var(--f-display); letter-spacing: -.01em; color: var(--c-espresso); }
 .cprijs__aside p:not(.cprijs__sub) { max-width: 558px; margin-top: 24.6px; color: var(--c-mocha); }
 @media (min-width: 1200px) { .section--cprijs { min-height: 531.5px; } }
 @media (max-width: 1199px) {

@@ -168,9 +168,9 @@ defined( 'ABSPATH' ) || exit;
 
 
   <?php /* Klik door een interieur */ ?>
-  <section class="section section--light is-light section--raster section--tour" aria-labelledby="tourTitle">
+  <section class="section section--light is-light section--raster section--tour" aria-labelledby="tourTitle" style="--pt:40">
     <img class="glow glow--al" src="<?php echo esc_url( limitless_asset( 'icons/glow-light.svg' ) ); ?>" alt="" aria-hidden="true">
-    <div class="wrap tour-head">
+    <div class="wrap wrap--wide tour-head">
       <div class="section-head" data-reveal>
         <div>
           <p class="eyebrow"><?php limitless_text( 'interieurs_klik_door_een_interieur_label' ); ?></p>

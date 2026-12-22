@@ -3,6 +3,9 @@
    Page-only blocks. .anchors, .band-photo, .ph and .brands--sm live in css/style.css.
    ========================================================================== */
 
+/* Hero: at 1920 the heading starts higher than on the other service pages */
+@media (min-width: 1200px) { .crumbs + .h1 { margin-top: calc(81px - 18 * var(--fl)); } }
+
 /* Material label with a dot, positioned by the dot's centre (left/top inline) */
 .hotspot {
   position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px;
@@ -31,19 +34,24 @@
 
 /* ---------- Sections ---------- */
 .sec-vloer, .sec-wand, .sec-prep, .sec-prijs { padding-bottom: 180px; }
+/* Extra space above at 1920, per the 1920 frame */
+.sec-vloer { --pt: 0; }
+.sec-wand, .sec-trap, .sec-prep { --pt: 48; }
+.sec-prijs { --pt: 60; }
+@media (min-width: 1200px) { .sec-trap .h2 { font-size: calc(40px + 8 * var(--fl)); } }
 .is-light .split__body > p { max-width: 650px; margin-top: 24px; color: var(--c-mocha); }
 
 /* Wanden: photo with hotspots + two ruled items */
-.wand-split { margin-top: 120px; }
+.wand-split { margin-top: 120px; column-gap: calc(6.6% - 7 * var(--fl)); }
 .wand-split .split__photo { --cc: #c4af86; --co: -6px; }
 .ruled__item { padding-top: 40px; border-top: 1px solid rgba(140, 117, 80, .6); }
 .ruled__item + .ruled__item { margin-top: 53px; }
-.ruled h3 { font: 500 27.84px/1.2 var(--f-display); letter-spacing: -.01em; }
+.ruled h3 { font: 500 calc(27.84px + 4.16 * var(--fl))/1.2 var(--f-display); letter-spacing: -.01em; }
 .ruled p { max-width: 600px; margin-top: 16px; color: var(--c-mocha); }
 
 /* Two columns: title left, content in the right 46.85% */
 .cols2 { display: grid; grid-template-columns: minmax(0, 1fr) 46.85%; align-items: start; }
-.lead-m { padding-top: 5px; font: 500 25.42px/1.3 var(--f-display); letter-spacing: -.01em; color: var(--c-espresso); }
+.lead-m { padding-top: 5px; font: 500 calc(25.42px + 2.58 * var(--fl))/calc(1.3em - .4 * var(--fl)) var(--f-display); letter-spacing: -.01em; color: var(--c-espresso); }
 .cols2__body > p + p { max-width: 560px; margin-top: 24px; color: var(--c-mocha); }
 
 /* Voorbereiding: intro + "2 dagen" left, layer build-up right */
@@ -53,14 +61,14 @@
 .days__num { font-size: 240px; line-height: 220px; letter-spacing: -.05em; color: var(--c-cream); }
 .days__unit { font-size: 96px; line-height: 1; letter-spacing: -.02em; color: var(--c-cognac); }
 .prep__caption { font-size: 15px; font-weight: 600; line-height: 24px; color: var(--c-cognac); }
-.layers { display: grid; row-gap: 17px; margin-top: 24px; }
+.layers { display: grid; row-gap: calc(17px - 6 * var(--fl)); margin-top: 24px; }
 .layers li { display: grid; grid-template-columns: 40% minmax(0, 1fr); align-items: center; min-height: 80px; }
 .layers__img { width: 100%; height: auto; }
-.layers__txt { display: grid; grid-template-columns: 94.5px minmax(0, 1fr); align-items: start; }
-.layers__num { padding-left: 34.5px; font: 600 15px/28px var(--f-display); letter-spacing: .02em; color: var(--c-cognac); }
+.layers__txt { display: grid; grid-template-columns: calc(94.5px + 5.5 * var(--fl)) minmax(0, 1fr); align-items: start; }
+.layers__num { padding-left: calc(34.5px + 5.5 * var(--fl)); font: 600 15px/28px var(--f-display); letter-spacing: .02em; color: var(--c-cognac); }
 .layers h3 { font: 500 20px/28px var(--f-display); letter-spacing: -.01em; }
 .layers p { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--c-sand); }
-.prep__note { margin-top: 32px; font-size: 15px; line-height: 24px; color: var(--c-sand); }
+.prep__note { margin-top: calc(32px - 8 * var(--fl)); font-size: 15px; line-height: 24px; color: var(--c-sand); }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1199px) {
