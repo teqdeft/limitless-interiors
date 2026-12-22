@@ -77,6 +77,22 @@
 }
 
 /* ---------- Mobile ---------- */
+/* the 768 design: the three services as a slider of 300px cards, the intro in a 314px column */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sec-adv { padding-bottom: 96px; }
+  .adv-cards {
+    display: flex; gap: 16px; margin-top: 32px; padding: 8px var(--gutter) 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); scroll-padding-inline: var(--gutter);
+  }
+  .adv-cards::-webkit-scrollbar { display: none; }
+  .adv-cards .pcard { flex: 0 0 300px; scroll-snap-align: start; }
+  .js .adv-cards .pcard[data-reveal] { opacity: 1; transform: none; }
+  .adv-cards .h3 { margin-top: 30px; }
+  .adv-cards + .carousel-ctrl { display: flex; margin-top: 33px; }
+  .sec-zien { padding-bottom: 96px; }
+  .zien__head { grid-template-columns: minmax(0, 1fr) 314px; column-gap: 40px; }
+  .zien__head > p { margin-top: 46px; }
+}
 @media (max-width: 767px) {
   .sec-adv { padding-block: var(--section-y); }
   /* Room for the corner marks inside the scroller */

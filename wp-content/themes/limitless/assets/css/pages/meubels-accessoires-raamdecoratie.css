@@ -78,6 +78,31 @@
   .pluslist li { font-size: 15px; }
 }
 
+/* ---------- 768 design ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Raamdecoratie: photo and text side by side, the six types in three columns below */
+  .sec-raam { padding-bottom: 96px; }
+  .raam-split { grid-template-columns: 314px minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 40px; align-items: start; }
+  .raam-split .split__photo { grid-area: 1 / 1 / 3 / 2; }
+  .raam-split .split__photo img { aspect-ratio: 314 / 343; }
+  .raam-split .split__body { display: contents; }
+  .raam-split .split__body > div { grid-area: 1 / 2; }
+  .raam-split .split__body > p { grid-area: 2 / 2; margin-top: 19px; }
+  .sec-raam .br-md { display: none; }
+  .raam-split .numgrid { grid-area: 3 / 1 / 4 / 3; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin-top: 48px; }
+  .numgrid li { grid-template-columns: 44px minmax(0, 1fr); }
+  /* Accessoires: text left, list right, the photos full width below */
+  .sec-acc { padding-bottom: 96px; }
+  .acc { grid-template-columns: minmax(0, 1fr) 314px; grid-template-rows: auto 1fr auto; column-gap: 40px; }
+  .acc__text { display: contents; }
+  .acc__text > div { grid-area: 1 / 1; }
+  .acc__lead { grid-area: 2 / 1; margin-top: 27px; }
+  .acc__label { grid-area: 1 / 2; margin-top: 0; }
+  .acc .pluslist { grid-area: 1 / 2 / 3 / 3; margin-top: 50px; }
+  .acc__photos { grid-area: 3 / 1 / 4 / 3; margin-top: 43px; }
+  .acc__photo--main img { aspect-ratio: 668 / 626; }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
 

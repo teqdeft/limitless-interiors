@@ -81,6 +81,20 @@
   .nudge { grid-template-columns: 143.4px minmax(0, 1fr) auto; column-gap: 30.7px; padding: 0 30.7px 0 0; }
   .nudge__text p { max-width: 440px; font-size: 15px; }
 }
+/* the 768 design: a 274px title column, 88 x 62 photos and a narrower nudge text */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .section--services { padding-top: 96px; }
+  .services { margin-top: 40px; }
+  .service { grid-template-columns: 58px 274px minmax(0, 1fr) 92px; padding: 21px 0 18px; }
+  .service__num { padding-top: 17px; }
+  .service__title { padding-top: 6px; font-size: 26px; line-height: 29px; }
+  .service__body { padding-top: 3px; }
+  .service__body p { max-width: 224px; }
+  .service__body .text-link { line-height: 1.65; }
+  .service__photo { width: 88px; height: 62px; }
+  .nudge { grid-template-columns: 120px minmax(0, 1fr) auto; column-gap: 23px; padding-right: 23px; }
+  .nudge__text p { max-width: 220px; }
+}
 @media (max-width: 767px) {
   .section--services { padding-block: 72px; }
   .services {
@@ -123,6 +137,8 @@
   .duo__item > p { max-width: none; margin-top: 15.4px; font-size: 15px; }
   .duo__item > .duo__note { margin-top: 18px; }
 }
+/* the 768 design ends the section about 100px below the link */
+@media (min-width: 768px) and (max-width: 1023px) { .section--duo { padding-bottom: 101px; } }
 @media (max-width: 767px) {
   .section--duo { padding-bottom: 80px; }
   .duo { grid-template-columns: 1fr; row-gap: 49px; margin-top: 63px; }

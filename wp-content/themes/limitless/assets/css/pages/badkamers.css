@@ -41,6 +41,21 @@
   .bprijs__cols p { font-size: 15px; line-height: 1.65; }
 }
 
+/* ---------- 768 design: the list as a slider of 290px columns, tighter steps and price ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wlist {
+    display: flex; gap: 16px; margin-top: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .wlist::-webkit-scrollbar { display: none; }
+  .wlist > li { flex: 0 0 290px; scroll-snap-align: start; }
+  .js .wlist > li[data-reveal] { opacity: 1; transform: none; }
+  .wlist + .carousel-ctrl { display: flex; margin-top: 33px; }
+  .sec-steps { padding-bottom: 96px; }
+  .sec-steps .steps--5 { margin-top: 46px; }
+  .bprijs__sub { font-size: 22px; line-height: 48px; }
+  .bprijs__cols { column-gap: 34px; }
+}
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
   .wlist {

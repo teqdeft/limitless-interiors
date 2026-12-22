@@ -93,9 +93,9 @@ add_action(
 	'wp_head',
 	function () {
 		if ( ! has_site_icon() ) {
-			printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( limitless_asset( 'icons/favicon.svg' ) ) );
-			printf( '<link rel="icon" href="%s" type="image/png" sizes="192x192">' . "\n", esc_url( limitless_asset( 'icons/favicon-192.png' ) ) );
-			printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( limitless_asset( 'icons/apple-touch-icon.png' ) ) );
+			printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( limitless_asset( 'icons/favicon.svg' ) . '?v=2' ) );
+			printf( '<link rel="icon" href="%s" type="image/png" sizes="192x192">' . "\n", esc_url( limitless_asset( 'icons/favicon-192.png' ) . '?v=2' ) );
+			printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( limitless_asset( 'icons/apple-touch-icon.png' ) . '?v=2' ) );
 		}
 	},
 	5
@@ -104,7 +104,7 @@ add_action(
 	'do_faviconico',
 	function () {
 		if ( ! has_site_icon() ) {
-			wp_safe_redirect( limitless_asset( 'icons/favicon-192.png' ) );
+			wp_safe_redirect( limitless_asset( 'icons/favicon-192.png' ) . '?v=2' );
 			exit;
 		}
 	}

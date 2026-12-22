@@ -93,6 +93,35 @@
   .sp-hero__lead { max-width: 610px; }
   .person__text { font-size: 15px; }
 }
+/* the 768 design: the people as a slider of 326px cards, with the progress bar and arrows */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .section--ppl { padding-block: 96px; }
+  .ppl {
+    display: flex; gap: 16px; margin-top: 64px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .ppl::-webkit-scrollbar { display: none; }
+  .person { flex: 0 0 326px; scroll-snap-align: start; }
+  .person:nth-child(n) { margin-top: 0; }
+  .js .person[data-reveal] { opacity: 1; transform: none; }
+  .section--ppl .carousel-ctrl { display: flex; margin-top: 32px; }
+  /* the story: the photo with the quote on top, the tabbed text full width below it */
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .story__photo { height: 512px; }
+  .story__body { padding: 64px var(--gutter) 72px; }
+  .story__panels { max-width: none; }
+  /* "Meer dan een mooi ontwerp": the photo on top, the heading and list full width below it */
+  .stand { grid-template-columns: minmax(0, 1fr); }
+  .stand__photo { order: -1; height: 512px; }
+  .stand__photo::before { padding-top: 0; }
+  .stand__body { padding: 64px var(--gutter) 72px; }
+  .stand .h2 { max-width: none; font-size: 38px; }
+  .stand__list { margin-top: 39px; }
+  .stand__list li { grid-template-columns: 72px minmax(0, 1fr); }
+  .stand__num { font-size: 40px; }
+  .stand__list h3 { font-size: 22px; }
+  .stand__list p { margin-top: 8.6px; }
+}
 
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {

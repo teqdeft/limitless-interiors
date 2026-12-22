@@ -59,10 +59,10 @@ function limitless_forms() {
 					'</div>',
 					'<p class="afs__req">Velden met <span aria-hidden="true">*</span> zijn verplicht.</p>',
 					'<div class="afs__grid">',
-					$field( '<label for="vVoornaam">Voornaam of voorletters <span aria-hidden="true">*</span></label>', '[text* voornaam id:vVoornaam autocomplete:given-name maxlength:100]' ),
-					$field( '<label for="vAchternaam">Achternaam <span aria-hidden="true">*</span></label>', '[text* achternaam id:vAchternaam autocomplete:family-name maxlength:100]' ),
-					$field( '<label for="vEmail">E-mail <span aria-hidden="true">*</span></label>', '[email* email id:vEmail autocomplete:email maxlength:150]' ),
-					$field( '<label for="vTelefoon">Telefoonnummer <span aria-hidden="true">*</span></label>', '[tel* telefoon id:vTelefoon autocomplete:tel maxlength:30]' ),
+					$field( '<label for="vVoornaam">Voornaam of voorletters <span aria-hidden="true">*</span></label>', '[text* voornaam id:vVoornaam autocomplete:given-name maxlength:100 placeholder "Je voornaam"]' ),
+					$field( '<label for="vAchternaam">Achternaam <span aria-hidden="true">*</span></label>', '[text* achternaam id:vAchternaam autocomplete:family-name maxlength:100 placeholder "Je achternaam"]' ),
+					$field( '<label for="vEmail">E-mail <span aria-hidden="true">*</span></label>', '[email* email id:vEmail autocomplete:email maxlength:150 placeholder "naam@voorbeeld.nl"]' ),
+					$field( '<label for="vTelefoon">Telefoonnummer <span aria-hidden="true">*</span></label>', '[tel* telefoon id:vTelefoon autocomplete:tel maxlength:30 placeholder "06 12 34 56 78"]' ),
 					'</div>',
 					'<div class="afs-step afs-step--2">',
 					'  <span class="afs-step__num" aria-hidden="true">2</span>',
@@ -71,7 +71,7 @@ function limitless_forms() {
 					'    <p class="afs-step__sub">Waar gaat het om, en wanneer past het jou?</p>',
 					'  </div>',
 					'</div>',
-					$field( '<label for="vOnderwerp">Waar gaat het om?</label>', '[text onderwerp id:vOnderwerp autocomplete:off maxlength:200]' ),
+					$field( '<label for="vOnderwerp">Waar gaat het om?</label>', '[select onderwerp id:vOnderwerp first_as_label "Kies een dienst of product" "Keukens" "Kasten op maat" "Complete interieurs" "Vloeren, wanden en traprenovatie" "Meubels, accessoires en raamdecoratie" "Badkamers" "3D-ontwerp en lichtplan" "Iets anders"]' ),
 					'<div class="field">',
 					'  <fieldset aria-describedby="vDatumHelp">',
 					'    <legend>Voorkeursdata</legend>',
@@ -80,7 +80,7 @@ function limitless_forms() {
 					'    <div class="daypart afs__daypart" role="group" aria-label="Dagdeel">[checkbox dagdeel exclusive use_label_element "Ochtend" "Middag" "Maakt niet uit"]</div>',
 					'  </fieldset>',
 					'</div>',
-					$field( '<label for="vBericht">Bericht <span class="afs__opt">optioneel</span></label>', '[textarea bericht id:vBericht x4 maxlength:3000]' ),
+					$field( '<label for="vBericht">Bericht <span class="afs__opt">optioneel</span></label>', '[textarea bericht id:vBericht x4 maxlength:3000 placeholder "Vertel kort wat je zoekt"]' ),
 					$button( 'Verstuur aanvraag', 'afs__submit' ),
 					'<p class="afs__after">Na het versturen zie je een bevestiging. Limitless bevestigt de afspraak zelf, persoonlijk.</p>',
 				)
@@ -167,6 +167,45 @@ function limitless_form_mail( $mail ) {
 
 /** The forms are made when an administrator is in the admin (also when Contact Form 7 is activated later), or by the setup. */
 add_action( 'admin_init', 'limitless_seed_forms', 40 );
+
+/**
+ * Bring a form made by an earlier version of the theme in line with the design: a placeholder in every field and a
+ * list for "Waar gaat het om?". Runs once. Only a tag that is still exactly as the theme made it is replaced, so a
+ * field the editor changed in Contact Form 7 stays as it is.
+ */
+function limitless_upgrade_forms() {
+	if ( (int) get_option( 'limitless_forms_rev', 1 ) >= 2 || ! class_exists( 'WPCF7_ContactForm' ) ) {
+		return;
+	}
+	$ids  = (array) get_option( 'limitless_forms', array() );
+	$form = empty( $ids['showroombezoek'] ) ? null : WPCF7_ContactForm::get_instance( $ids['showroombezoek'] );
+	if ( $form ) {
+		$old = $form->prop( 'form' );
+		$new = strtr(
+			$old,
+			array(
+			'[text* voornaam id:vVoornaam autocomplete:given-name maxlength:100]'
+				=> '[text* voornaam id:vVoornaam autocomplete:given-name maxlength:100 placeholder "Je voornaam"]',
+			'[text* achternaam id:vAchternaam autocomplete:family-name maxlength:100]'
+				=> '[text* achternaam id:vAchternaam autocomplete:family-name maxlength:100 placeholder "Je achternaam"]',
+			'[email* email id:vEmail autocomplete:email maxlength:150]'
+				=> '[email* email id:vEmail autocomplete:email maxlength:150 placeholder "naam@voorbeeld.nl"]',
+			'[tel* telefoon id:vTelefoon autocomplete:tel maxlength:30]'
+				=> '[tel* telefoon id:vTelefoon autocomplete:tel maxlength:30 placeholder "06 12 34 56 78"]',
+			'[text onderwerp id:vOnderwerp autocomplete:off maxlength:200]'
+				=> '[select onderwerp id:vOnderwerp first_as_label "Kies een dienst of product" "Keukens" "Kasten op maat" "Complete interieurs" "Vloeren, wanden en traprenovatie" "Meubels, accessoires en raamdecoratie" "Badkamers" "3D-ontwerp en lichtplan" "Iets anders"]',
+			'[textarea bericht id:vBericht x4 maxlength:3000]'
+				=> '[textarea bericht id:vBericht x4 maxlength:3000 placeholder "Vertel kort wat je zoekt"]',
+			)
+		);
+		if ( $new !== $old ) {
+			$form->set_properties( array( 'form' => $new ) );
+			$form->save();
+		}
+	}
+	update_option( 'limitless_forms_rev', 2 );
+}
+add_action( 'init', 'limitless_upgrade_forms', 99 );
 
 /** The site's domain without "www.", for the sender address. */
 function limitless_form_domain() {

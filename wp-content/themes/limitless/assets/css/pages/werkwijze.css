@@ -44,6 +44,25 @@
   .wwc h3 { font-size: 24px; }
   .wwc__row { grid-template-columns: 48px 1fr; }
 }
+/* the 768 design: the six steps as a slider of 326px cards, without the index */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .section--ww { padding-block: 160px 96px; }
+  .ww { display: block; }
+  .ww__side { position: static; }
+  .ww__index { display: none; }
+  .ww__cards {
+    display: flex; gap: 16px; margin-top: 40px; padding-left: 0; border-left: 0;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .ww__cards::-webkit-scrollbar { display: none; }
+  .wwc { flex: 0 0 326px; scroll-snap-align: start; }
+  .js .wwc[data-reveal] { opacity: 1; transform: none; }
+  .wwc > img { aspect-ratio: 326 / 189; }
+  .wwc__body { padding: 24px; }
+  .wwc__row { grid-template-columns: 32px 1fr; margin-top: 33px; }
+  .section--ww .carousel-ctrl { display: flex; margin-top: 32px; }
+}
 @media (max-width: 767px) {
   .section--ww { padding-block: var(--section-y); }
   .ww { display: block; }

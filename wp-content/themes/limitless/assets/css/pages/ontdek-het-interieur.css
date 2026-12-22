@@ -125,6 +125,16 @@
 }
 
 /* ---------- Mobile ---------- */
+/* the 768 design: the points as a slider of 290px cards */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .od-cards {
+    display: flex; gap: 16px; margin-top: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .od-cards::-webkit-scrollbar { display: none; }
+  .od-card { flex: 0 0 290px; padding: 32px; scroll-snap-align: start; }
+  .od-cards + .carousel-ctrl { display: flex; margin-top: 31px; }
+}
 @media (max-width: 767px) {
   .od-hero { padding: 90px 0 72px; }
   .od-hero__text { align-items: stretch; padding-inline: 48px; text-align: left; }

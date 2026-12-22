@@ -93,6 +93,38 @@
   .prep__note { margin-top: 36px; }
 }
 
+/* ---------- 768 design ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .anchored { --anchors-h: 159px; } /* the six links wrap to two rows */
+  .pcards--framed { margin-top: 32px; }
+  .sec-vloer, .sec-wand { padding-bottom: 64px; }
+  .ruled__item + .ruled__item { margin-top: 18px; }
+  .ruled h3 { font-size: 22px; line-height: 26px; }
+  .ruled p { margin-top: 16px; }
+  .sec-wand .brands-label { margin-top: 91px; }
+  /* Trap: 255px photo, centred against the text */
+  .sec-trap .split.split--center { grid-template-columns: 255px minmax(0, 1fr); column-gap: 56px; align-items: center; }
+  .sec-trap .split__photo { margin-top: 0; }
+  /* Voorbereiding: heading and line left, "2 dagen" right, the build-up full width below */
+  .sec-prep .cols2 { grid-template-columns: minmax(0, 1fr) 314px; column-gap: 40px; }
+  .prep__intro { display: contents; }
+  .prep__intro .h2 { grid-area: 1 / 1; margin-top: 42px; }
+  .prep__sub { grid-area: 2 / 1; max-width: 300px; margin-top: 58px; }
+  .days { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
+  .days__num { font-size: 120px; line-height: 108px; }
+  .days__unit { font-size: 48px; }
+  .prep__stack { grid-area: 3 / 1 / 4 / 3; margin-top: 56px; }
+  .layers { row-gap: 8px; margin-top: 34px; }
+  .layers li { grid-template-columns: 267px minmax(0, 1fr); column-gap: 18px; min-height: 70px; }
+  .layers__txt { grid-template-columns: 44px minmax(0, 1fr); }
+  .layers__num { padding-left: 0; }
+  .layers p { font-size: 15px; }
+  .prep__note { margin-top: 23px; }
+  /* Prijs: one column */
+  .sec-prijs .cols2 { grid-template-columns: minmax(0, 1fr); }
+  .sec-prijs .lead-m { margin-top: 25px; font-size: 21.7px; line-height: 28.2px; }
+  .sec-prijs { padding-bottom: 96px; }
+}
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
 

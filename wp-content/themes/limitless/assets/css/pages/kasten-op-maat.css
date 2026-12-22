@@ -16,6 +16,19 @@
   .pcards--4 .pcard .h3 { margin-top: 23.3px; }
   .pcards--4 + .carousel-ctrl { margin-top: 32px; }
 }
+/* the 768 design: a slider of 280px cards with the progress bar and arrows below */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pcards--4 {
+    display: flex; gap: 16px; margin-top: 32px; padding: 8px var(--gutter) 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); scroll-padding-inline: var(--gutter);
+  }
+  .pcards--4::-webkit-scrollbar { display: none; }
+  .pcards--4 .pcard { flex: 0 0 280px; scroll-snap-align: start; }
+  .js .pcards--4 .pcard[data-reveal] { opacity: 1; transform: none; }
+  .pcards--4 .pcard .h3 { margin-top: 29px; }
+  .pcards--4 .pcard p { margin-top: 9px; }
+  .pcards--4 + .carousel-ctrl { display: flex; margin-top: 32px; }
+}
 
 /* ---------- "Waar het verschil zit": intro with a big figure, numbered list right ---------- */
 .vs { display: grid; grid-template-columns: minmax(0, 1fr) 46.84%; column-gap: 48px; align-items: start; }
@@ -43,6 +56,21 @@
   .vs__list p { margin-top: 8.4px; font-size: 16px; }
 }
 
+/* the 768 design: intro left, the 25 mm figure right, the four points in two columns below */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .vs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; }
+  .vs__intro { display: contents; }
+  .vs__intro > .eyebrow { grid-area: 1 / 1; }
+  .vs__intro > .h2 { grid-area: 2 / 1; margin-top: 34px; }
+  .vs__lead { grid-area: 3 / 1; max-width: none; margin-top: 33px; }
+  .vs__fig { grid-area: 1 / 2 / 4 / 3; align-self: start; gap: 3px; margin-top: 0; }
+  .vs__num { font-size: 150px; line-height: 135px; }
+  .vs__unit { font-size: 60px; line-height: 60px; }
+  .vs__cap { grid-area: 4 / 2; margin-top: 13px; }
+  .vs__list { grid-area: 5 / 1 / 6 / 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; margin-top: 49px; }
+  .vs__list > li { grid-template-columns: 56px minmax(0, 1fr); }
+}
+
 /* ---------- Price: intro left, the four price factors right ---------- */
 .kprijs { display: grid; grid-template-columns: minmax(0, 1fr) 50.67%; column-gap: 48px; align-items: start; }
 .kprijs__text > p:last-child { max-width: 470px; margin-top: 32px; color: var(--c-mocha); }
@@ -58,6 +86,12 @@
 @media (max-width: 1199px) {
   .kprijs { grid-template-columns: minmax(0, 1fr) 49.94%; }
   .kprijs__text > p:last-child { max-width: 395px; font-size: 15px; }
+}
+/* the 768 design: the intro above a full-width list of the four factors */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .kprijs { grid-template-columns: minmax(0, 1fr); }
+  .kprijs__text > p:last-child { max-width: 610px; margin-top: 31px; }
+  .factors { margin-top: 29px; }
 }
 @media (max-width: 767px) {
   .kprijs { grid-template-columns: minmax(0, 1fr); }

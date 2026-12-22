@@ -35,6 +35,20 @@
   .afst { column-gap: 24px; row-gap: 21px; }
   .afst p { margin-top: 11.8px; font-size: 15px; }
 }
+/* the 768 design: a slider of 290px columns with the progress bar and arrows */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .afst {
+    display: flex; gap: 16px; margin-top: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .afst::-webkit-scrollbar { display: none; }
+  .afst__item { flex: 0 0 290px; scroll-snap-align: start; padding-top: 28px; }
+  .js .afst__item[data-reveal] { opacity: 1; transform: none; }
+  .afst .h3 { margin-top: 18px; }
+  .afst p { margin-top: 11px; }
+  .afst + .carousel-ctrl { display: flex; margin-top: 33px; }
+  .section:has(> .wrap > .afst) { padding-bottom: 96px; }
+}
 @media (max-width: 767px) {
   .afst {
     display: flex; gap: 14px; margin-top: 35px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
@@ -62,6 +76,13 @@
 @media (max-width: 1199px) {
   .cprijs__sub { font-size: 23.92px; line-height: 31.1px; }
   .cprijs__aside p:not(.cprijs__sub) { margin-top: 23.7px; font-size: 15px; }
+}
+/* the 768 design: one column, the subline in 20px on one line */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cprijs { grid-template-columns: minmax(0, 1fr); }
+  .cprijs__aside { margin-top: 31px; }
+  .cprijs__sub { font-size: 20px; line-height: 28px; }
+  .cprijs__aside p:not(.cprijs__sub) { max-width: 610px; margin-top: 24px; }
 }
 @media (max-width: 767px) {
   .cprijs { grid-template-columns: minmax(0, 1fr); }
